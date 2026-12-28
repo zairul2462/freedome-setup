@@ -51,15 +51,15 @@ body.solo .cards{grid-template-columns:minmax(0,560px);justify-content:center;pa
 body.solo .card.plan.on{grid-column:auto}
 body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 #pub{grid-column:1/-1!important}
-#pub .pgrid{grid-template-columns:minmax(0,500px) minmax(0,1fr)!important;align-items:start}
+#pub .pgrid{grid-template-columns:minmax(0,250px) minmax(0,1fr)!important;align-items:start}
 #pub .side{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;font-size:13px}#pub .side dl{row-gap:2px}
-#pub .fig img{display:block;width:100%;height:auto;max-height:500px;object-fit:contain;border-radius:6px}
+#pub .fig img{display:block;width:100%;height:auto;max-height:250px;object-fit:contain;border-radius:6px}
 .pubbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pubbar button,.pubbar select{font:600 13.5px Inter,sans-serif;min-height:38px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--soft,#2c1a56);color:var(--ink);cursor:pointer}
 .pubbar select{max-width:260px}
 .pubbar .sp{flex:1}
 #pubstats dd,#pubitems dd{font-variant-numeric:tabular-nums}
-@media(max-width:900px){#pub .pgrid{grid-template-columns:minmax(0,1fr)!important}#pub .fig{max-width:500px;margin:0 auto}}@media(max-width:560px){#pub .side{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){#pub .pgrid{grid-template-columns:minmax(0,1fr)!important}#pub .fig{max-width:250px;margin:0 auto}}@media(max-width:560px){#pub .side{grid-template-columns:minmax(0,1fr)}}
 .views{display:flex;gap:6px;flex-wrap:wrap}
 .views button{font:700 12.5px Inter,sans-serif;min-height:34px;padding:4px 14px;border-radius:99px;border:1px solid var(--line);background:var(--soft,#2c1a56);color:var(--ink);cursor:pointer}
 .figs{display:grid;gap:8px}
