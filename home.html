@@ -68,6 +68,7 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 .pubbar select{max-width:260px}
 .pubbar .sp{flex:1}
 #pubstats dd,#pubitems dd{font-variant-numeric:tabular-nums}
+@media(max-width:640px){#pub .top{flex-direction:column;gap:6px}#pub .num{text-align:start;white-space:normal;font-size:22px}}
 @media(max-width:900px){#pub .pgrid{grid-template-columns:minmax(0,1fr)!important}#pub .fig{max-width:600px;width:100%;margin:0 auto;aspect-ratio:1;min-height:0}}@media(max-width:560px){#pub .side{grid-template-columns:minmax(0,1fr)}}
 .views{display:flex;gap:6px;flex-wrap:wrap}
 .views button{font:700 12.5px Inter,sans-serif;min-height:34px;padding:4px 14px;border-radius:99px;border:1px solid var(--line);background:var(--soft,#2c1a56);color:var(--ink);cursor:pointer}
@@ -364,7 +365,7 @@ function top2(el,M){
  for(const n of M.texts2||[])g+=T(n[0],n[1],n[2],{s:fs*(n[4]||.85),c:n[3]||O,a:n[5]||'middle'});
  const yb=D+r*.32,xr=W+r*.32,tk=fs*.45;
  g+=`<g stroke="#15181f" stroke-width="${f(fs*.07)}"><line x1="0" y1="${f(yb)}" x2="${W}" y2="${f(yb)}"/><line x1="0" y1="${f(yb-tk)}" x2="0" y2="${f(yb+tk)}"/><line x1="${W}" y1="${f(yb-tk)}" x2="${W}" y2="${f(yb+tk)}"/><line x1="${f(xr)}" y1="0" x2="${f(xr)}" y2="${D}"/><line x1="${f(xr-tk)}" y1="0" x2="${f(xr+tk)}" y2="0"/><line x1="${f(xr-tk)}" y1="${D}" x2="${f(xr+tk)}" y2="${D}"/></g>`;
- g+=T(W/2,yb+fs*1.45,M.dimX,{s:fs*1.1,w:800})+T(xr+fs*1.45,D/2,M.dimY,{s:fs*1.1,w:800,rot:90});
+ g+=T(W/2,yb+fs*1.45,M.dimX,{s:fs*1.1,w:800})+T(xr+fs*.55,D/2,M.dimY,{s:fs*1.1,w:800,rot:90});
  document.getElementById(el).innerHTML=`<svg viewBox="${f(-m)} ${f(-m)} ${f(vw)} ${f(vh)}" role="img" aria-label="Pandangan atas ${M.dimX} kali ${M.dimY}">${g}</svg>`;
 }
 const draw=(id,M)=>{iso3('f-'+id,M);top2('t-'+id,M);};
@@ -401,17 +402,17 @@ const planBase=()=>({W:15,D:15,fw:1000,k2:.026,dimX:'15 m (49 ft)',dimY:'15 m (4
  texts3:[[9.9,11.2,'ke meja']],texts2:[[9.9,11.5,'ke meja'],[12.8,5.15,'4 × 5 m (13 × 16 ft)','#15181f',.7]]});
 {const A=planBase();
  A.zones.unshift({x:.5,y:.5,w:10,d:6,fill:'#e6e9ee',name:'Arena VR',sub:'10 × 6 m (33 × 20 ft)',bar:{step:1.25,h:1,gap:[2,1]},t3:[2.6,3,19,'Arena VR · 10 × 6 m (33 × 20 ft)']},
-  {x:2.5,y:7.1,w:6.8,d:2.4,fill:'#f6f7f8',stroke:O,dash:1,name:'Ruang menunggu',lc:'#5d6472',t3:[5.9,9.35,16,'Ruang menunggu',30]});
+  {x:2.5,y:7.1,w:6.8,d:2.4,fill:'#f6f7f8',stroke:O,dash:1,name:'Ruang menunggu',lc:'#5d6472',t3:[4.6,7.75,15,'Ruang menunggu',30]});
  A.arrows.push({p:[[13.2,12.9],[13.6,9.5],[11,7.6],[9.1,7.0]]});
- A.people=[{x:5.2,y:3.4,vr:1,mark:'1.75 m (5.7 ft)'}];
+ A.people=[{x:7.6,y:4.6,vr:1,mark:'1.75 m (5.7 ft)'}];
  A.texts3.push([11.6,10.6,'ke arena']);A.texts2.push([12.4,9.6,'ke arena']);
  draw('plan',A);}
 {const B=planBase();
  B.zones.unshift({x:1,y:1,w:6,d:6,fill:'#e6e9ee',name:'GTT',sub:'6 × 6 m (20 × 20 ft)',bar:{step:1.5,h:.95,gap:[1,2]},t3:[2.4,2.6,19,'GTT · 6 × 6 m (20 × 20 ft)']},
-  {x:7.6,y:3.6,w:3,d:2.3,fill:'#f6f7f8',stroke:O,dash:1,name:'Menunggu',lc:'#5d6472',t3:[8.9,5.6,15,'Ruang menunggu',30]});
+  {x:7.6,y:3.6,w:3,d:2.3,fill:'#f6f7f8',stroke:O,dash:1,name:'Menunggu',lc:'#5d6472',t3:[9.1,5.6,14,'Menunggu',30]});
  B.arrows.push({p:[[13.2,12.9],[13.6,9],[11.4,6.7],[9.2,6.15]]});
- B.people=[{x:4,y:4.2,vr:1,mark:'1.75 m (5.7 ft)'}];
- B.texts3.push([11.9,9.2,'ke GTT']);B.texts2.push([12.6,8.6,'ke GTT']);
+ B.people=[{x:5,y:5.4,vr:1,mark:'1.75 m (5.7 ft)'}];
+ B.texts3.push([12.3,10.4,'ke GTT']);B.texts2.push([12.6,8.6,'ke GTT']);
  draw('plan2',B);}
 
 /* card view buttons: Umum / 2D / 3D */

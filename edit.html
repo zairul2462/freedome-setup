@@ -276,15 +276,22 @@ function itemTop(it,bad){
   o+=`<rect x="${-hw}" y="${-hd}" width="${w}" height="${d}" fill="${c}" fill-opacity=".14" stroke="${c}" stroke-width=".07" ${t.vr?'':'stroke-dasharray=".35 .2"'}/>`;
   if(t.vr){const step=1.25;[[[-hw,-hd],[hw,-hd]],[[hw,-hd],[hw,hd]],[[hw,hd],[-hw,hd]],[[-hw,hd],[-hw,-hd]]].forEach(([a,b])=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/step));for(let i=0;i<n;i++){const x=a[0]+(b[0]-a[0])*i/n,y=a[1]+(b[1]-a[1])*i/n;o+=`<rect x="${fm(x-.07)}" y="${fm(y-.07)}" width=".14" height=".14" fill="#2a2f38"/>`}})}
   const fs=Math.min(.5,Math.max(.26,Math.min(w,d)*.12));
-  const ds=Math.max(.2,fs*.62),lw=it.n.length*fs*.58;
+  const ds=Math.max(.2,fs*.62),lw=it.n.length*fs*.66;
   /* name in the middle; try other spots / smaller sizes if something sits under it */
   const a0=-(it.rot||0)*Math.PI/180,others=st.items.filter(q=>q!==it&&!q.pts&&T[q.type].k!=='zone').map(q=>{const dx=q.x-it.x,dy=q.y-it.y,b=((q.rot||0)-(it.rot||0))*Math.PI/180,cb=Math.abs(Math.cos(b)),sb=Math.abs(Math.sin(b));return{x:dx*Math.cos(a0)-dy*Math.sin(a0),y:dx*Math.sin(a0)+dy*Math.cos(a0),ex:cb*q.w/2+sb*q.d/2+.3,ey:sb*q.w/2+cb*q.d/2+.3};});
-  const free=(y,z)=>{const hl=it.n.length*z*.29,top=y-z*.8,bot=y+z*.15;return others.every(q=>Math.abs(q.x)>=hl+q.ex+.05||q.y+q.ey<=top||q.y-q.ey>=bot);};
-  let ny=-hd-.14,nf=fs*.65;
-  outer:for(const z of [fs,fs*.8,fs*.65])for(const y of [z*.35,-hd/2+z*.35,hd/2+z*.35,-hd+ds*1.4+z]){if(free(y,z)){ny=y;nf=z;break outer;}}
-  o+=tx(0,ny,nf,c,it.n,800);
-  o+=tx(0,-hd+.12+ds*.95,ds,c,L(w),600);
-  {const x=-hw+.12+ds*.95,rr=flip?90:-90;o+=`<text x="${fm(x)}" y="0" font-size="${ds}" font-weight="600" fill="${c}" text-anchor="middle" font-family="Inter,sans-serif" paint-order="stroke" stroke="#fbfcfd" stroke-width="${ds*.18}" transform="rotate(${rr} ${fm(x)} 0)">${esc(L(d))}</text>`;}
+  const free=(y,z)=>{const hl=it.n.length*z*.33,top=y-z*.8,bot=y+z*.15;return others.every(q=>Math.abs(q.x)>=hl+q.ex+.05||q.y+q.ey<=top||q.y-q.ey>=bot);};
+  const f0=Math.max(.18,Math.min(fs,(w-2*(ds*1.3+.25))/(it.n.length*.66)));
+  let ny=null,nf=f0;
+  outer:for(const z of [f0,f0*.8,f0*.65])for(const y of [z*.35,-hd/2+z*.35,hd/2+z*.35,-hd+ds*1.4+z]){if(free(y,z)){ny=y;nf=z;break outer;}}
+  const hit=(x0,x1,y0,y1)=>others.some(q=>q.x+q.ex-.3>x0&&q.x-q.ex+.3<x1&&q.y+q.ey-.3>y0&&q.y-q.ey+.3<y1);
+  const hw2=L(w).length*ds*.3,yi=-hd+.12+ds*.95,hl2=L(d).length*ds*.3,xi=-hw+.12+ds*.95,rr=flip?90:-90;
+  if(ny!==null&&!hit(-hw2,hw2,yi-ds*.9,yi+.15)&&!hit(xi-ds*.9,xi+.15,-hl2,hl2)){
+   o+=tx(0,ny,nf,c,it.n,800)+tx(0,yi,ds,c,L(w),600);
+   o+=`<text x="${fm(xi)}" y="0" font-size="${ds}" font-weight="600" fill="${c}" text-anchor="middle" font-family="Inter,sans-serif" paint-order="stroke" stroke="#fbfcfd" stroke-width="${ds*.18}" transform="rotate(${rr} ${fm(xi)} 0)">${esc(L(d))}</text>`;
+  }else{
+   /* zone too full: one line just above the box */
+   const cs=Math.min(.3,Math.max(.2,fs*.6));o+=tx(0,-hd-.13,cs,c,it.n+' · '+LL(w,d),700);
+  }
   break;}
  case'table':{
   o+=`<rect x="${-hw}" y="${-hd}" width="${w}" height="${d}" rx=".04" fill="${c}" stroke="#5b4636" stroke-width=".04"/>`;
