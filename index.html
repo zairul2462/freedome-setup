@@ -36,6 +36,7 @@ nav{background:rgba(9,5,20,.92)!important;border-bottom:1px solid rgba(176,128,2
 .brand{display:flex;align-items:center;gap:10px}.brand img{display:block;height:34px;width:auto;filter:drop-shadow(0 0 10px rgba(168,85,247,.6))}.brand small{font:900 11px/1 Orbitron,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7df3ff;font-style:normal}
 nav a{background:rgba(44,26,86,.6);border-color:rgba(176,128,255,.35)!important;color:#f2edff!important}
 iframe{background:#07040f}
+nav a[data-w]{display:inline-grid;place-items:center}nav a[data-w]>span,nav a[data-w]::after,nav a[data-w]::before{grid-area:1/1}nav a[data-w]::after{content:attr(data-w);visibility:hidden;height:0;overflow:hidden}nav a[data-w]::before{content:attr(data-b);visibility:hidden;height:0;overflow:hidden}
 #lang,#glang>button{display:inline-flex;padding:3px;gap:2px;min-height:40px;align-items:center;border-radius:99px;border:1px solid rgba(176,128,255,.35);background:rgba(44,26,86,.6);cursor:pointer;font:700 13px/1 Inter,sans-serif}
 #lang span,#glang>button span{padding:8px 11px;border-radius:99px;color:#cbbcf2}
 #lang span.on,#glang>button span.on{background:linear-gradient(90deg,#7c3aed,#c026d3);color:#fff}
@@ -81,9 +82,9 @@ iframe{background:#07040f}
 <div class="gn">Email hanya digunakan untuk mengetahui siapa yang membuka pautan ini. Anda hanya ditanya sekali di peranti ini.</div></form></div>
 <nav>
 <span class="brand"><img src="assets/freedome.png" alt="Freedome" height="34"><small>Arena · Setup</small></span>
-<a href="#utama" id="t-utama">Utama</a>
-<a href="#susun" id="t-susun">Susun sendiri</a>
-<a href="#promosi" id="t-promosi">Promosi</a>
+<a href="#utama" id="t-utama" data-w="Home" data-b="Utama"><span>Utama</span></a>
+<a href="#susun" id="t-susun" data-w="Build your own" data-b="Susun sendiri"><span>Susun sendiri</span></a>
+<a href="#promosi" id="t-promosi" data-w="Promotion" data-b="Promosi"><span>Promosi</span></a>
 <button type="button" id="lang" aria-label="Bahasa / Language"><span data-l="bm">BM</span><span data-l="en">EN</span></button>
 </nav>
 <iframe id="f-utama" title="Susun atur ruang"></iframe>
