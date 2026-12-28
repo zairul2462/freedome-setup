@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freedome Arena event setup</title>
+<meta name="claude:search" content="Freedome Arena event setup in Bahasa Melayu with two tabs: a setup sheet of to-scale isometric floor plans for each mixed reality game and a 15 x 15 m hall plan, and a layout editor to arrange arenas, tables, queue poles, TVs and doors yourself. Like an event floor plan and room planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Inter:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13161c);--ink:light-dark(#15181f,#eef0f4);--line:light-dark(#e2e5ea,#2a303a);--acc:#e0701b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif}
+nav{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.brand{font:800 italic 20px/1 "Exo 2",Inter,sans-serif;margin-right:auto}
+nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;font-weight:700;color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+nav a:hover{border-color:var(--acc)}
+nav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff}
+nav a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+iframe{flex:1;width:100%;border:0;display:block}
+iframe[hidden]{display:none}
+</style>
+</head>
+<body>
+<nav>
+<span class="brand">Freedome Arena</span>
+<a href="#utama" id="t-utama">Utama</a>
+<a href="#susun" id="t-susun">Susun sendiri</a>
+</nav>
+<iframe id="f-utama" src="home.html" title="Susun atur ruang"></iframe>
+<iframe id="f-susun" title="Pereka susun atur" hidden></iframe>
+<script>
+/* file saving for the editor frame */
+window.faSave=async(name,blob)=>{
+ try{
+  if(!(window.claude&&window.claude.use)){const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return 'saved';}
+  const d=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),8000))]);
+  if(!d)return 'none';
+  await d.save({filename:name,data:blob});return 'saved';
+ }catch(e){return e&&e.code==='declined'?'declined':'none';}
+};
+{
+const views=['utama','susun'];
+function show(){
+ const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'utama';
+ for(const k of views){
+  const f=document.getElementById('f-'+k),on=k===v;
+  f.hidden=!on;
+  document.getElementById('t-'+k).toggleAttribute('aria-current',on);
+  if(on)document.getElementById('t-'+k).setAttribute('aria-current','page');
+  if(on&&k==='susun'&&!f.getAttribute('src'))f.setAttribute('src','edit.html');
+ }
+}
+addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
