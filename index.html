@@ -36,14 +36,49 @@ nav{background:rgba(9,5,20,.92)!important;border-bottom:1px solid rgba(176,128,2
 .brand{display:flex;align-items:center;gap:10px}.brand img{display:block;height:34px;width:auto;filter:drop-shadow(0 0 10px rgba(168,85,247,.6))}.brand small{font:900 11px/1 Orbitron,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7df3ff;font-style:normal}
 nav a{background:rgba(44,26,86,.6);border-color:rgba(176,128,255,.35)!important;color:#f2edff!important}
 iframe{background:#07040f}
-#lang{display:inline-flex;padding:3px;gap:2px;min-height:40px;align-items:center;border-radius:99px;border:1px solid rgba(176,128,255,.35);background:rgba(44,26,86,.6);cursor:pointer;font:700 13px/1 Inter,sans-serif}
-#lang span{padding:8px 11px;border-radius:99px;color:#cbbcf2}
-#lang span.on{background:linear-gradient(90deg,#7c3aed,#c026d3);color:#fff}
+#lang,#glang>button{display:inline-flex;padding:3px;gap:2px;min-height:40px;align-items:center;border-radius:99px;border:1px solid rgba(176,128,255,.35);background:rgba(44,26,86,.6);cursor:pointer;font:700 13px/1 Inter,sans-serif}
+#lang span,#glang>button span{padding:8px 11px;border-radius:99px;color:#cbbcf2}
+#lang span.on,#glang>button span.on{background:linear-gradient(90deg,#7c3aed,#c026d3);color:#fff}
 #lang:focus-visible{outline:2px solid #e0701b;outline-offset:2px}
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0a0618 url(assets/hero.jpg) center/cover}
+#gate::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,6,24,.55),rgba(10,6,24,.96) 75%)}
+#gate .gc{position:relative;width:min(440px,100%);padding:34px 32px 26px;border-radius:22px;background:rgba(24,12,48,.9);border:1.5px solid rgba(176,128,255,.55);box-shadow:0 0 40px rgba(168,85,247,.4);text-align:center;color:#f2edff;font-family:Inter,sans-serif}
+#gate .gc>img{width:210px;height:auto;filter:drop-shadow(0 0 22px rgba(168,85,247,.9))}
+#gate .gk{font:900 13px Orbitron,Inter,sans-serif;letter-spacing:.26em;color:#7df3ff;margin:16px 0 18px;text-shadow:0 0 12px rgba(34,211,238,.7)}
+#gate h1{font:800 italic 26px/1.2 "Exo 2",Inter,sans-serif;margin:0 0 8px}
+#gate p{font-size:14px;color:#d9ccf7;line-height:1.5;margin:0}
+#gate label{display:block;text-align:left;font-size:13px;font-weight:600;margin:22px 0 6px}
+#gate input{width:100%;font:500 16px Inter,sans-serif;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(176,128,255,.55);background:rgba(44,26,86,.55);color:#fff;outline:none}
+#gate input:focus{border-color:#c084fc;box-shadow:0 0 0 3px rgba(192,132,252,.3)}
+#gate button{width:100%;margin-top:14px;font:700 16px Inter,sans-serif;padding:13px;border:0;border-radius:99px;color:#fff;background:linear-gradient(90deg,#7c3aed,#c026d3);box-shadow:0 0 20px rgba(192,38,211,.45);cursor:pointer}
+#gate .gerr{color:#fda4af;font-size:13px;margin-top:10px;min-height:18px}
+#gate .gn{margin-top:10px;font-size:12px;color:#b9a8e6;line-height:1.5}
+#gate .glang{position:absolute;top:16px;right:16px}
+#adm{flex:1;overflow:auto;padding:24px;background:rgba(9,5,20,.86);color:#f2edff;font-family:Inter,sans-serif}
+#adm .ab{max-width:1100px;margin:0 auto}
+#adm h1{font:800 italic 28px "Exo 2",Inter,sans-serif;margin:0 0 6px}
+#adm .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+#adm input{font:500 15px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(176,128,255,.55);background:rgba(44,26,86,.55);color:#fff;min-width:240px}
+#adm button{font:700 14px Inter,sans-serif;padding:10px 18px;border-radius:99px;border:1px solid rgba(176,128,255,.5);background:rgba(44,26,86,.8);color:#fff;cursor:pointer}
+#adm button.pri{border:0;background:linear-gradient(90deg,#7c3aed,#c026d3)}
+#adm .sum{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 18px}
+#adm .sum div{padding:12px 18px;border-radius:14px;background:rgba(28,14,60,.8);border:1px solid rgba(176,128,255,.4)}
+#adm .sum b{display:block;font-size:24px}
+#adm table{width:100%;border-collapse:collapse;font-size:14px;background:rgba(20,10,42,.85);border-radius:12px;overflow:hidden}
+#adm th,#adm td{text-align:left;padding:9px 12px;border-bottom:1px solid rgba(176,128,255,.18)}
+#adm th{background:rgba(124,58,237,.35);font-weight:700}
+#adm h2{font-size:17px;margin:22px 0 10px}
+#adm .msg{color:#fda4af;font-size:14px}
 </style>
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
+<div id="gate" hidden><div class="glang" id="glang"></div>
+<form class="gc" id="gatef" novalidate><img src="assets/freedome-big.png" alt="Freedome" width="210"><div class="gk">EVENT SETUP</div>
+<h1>Selamat datang</h1><p>Masukkan email anda untuk lihat pelan dan susun atur acara.</p>
+<label for="gmail">Email</label><input id="gmail" type="email" autocomplete="email" inputmode="email" placeholder="nama@contoh.com" required>
+<button type="submit">Masuk →</button><div class="gerr" id="gerr" role="alert"></div>
+<div class="gn">Email hanya digunakan untuk mengetahui siapa yang membuka pautan ini. Anda hanya ditanya sekali di peranti ini.</div></form></div>
 <nav>
 <span class="brand"><img src="assets/freedome.png" alt="Freedome" height="34"><small>Arena · Setup</small></span>
 <a href="#utama" id="t-utama">Utama</a>
@@ -51,7 +86,11 @@ iframe{background:#07040f}
 <a href="#promosi" id="t-promosi">Promosi</a>
 <button type="button" id="lang" aria-label="Bahasa / Language"><span data-l="bm">BM</span><span data-l="en">EN</span></button>
 </nav>
-<iframe id="f-utama" src="home.html" title="Susun atur ruang"></iframe>
+<iframe id="f-utama" title="Susun atur ruang"></iframe>
+<section id="adm" hidden><div class="ab">
+<h1>Pengunjung</h1><p>Senarai orang yang membuka pautan ini. Hanya untuk admin.</p>
+<form class="row" id="admf"><input type="password" id="admpw" placeholder="Kata laluan admin" aria-label="Kata laluan admin" autocomplete="current-password"><button class="pri" type="submit">Lihat</button><button type="button" id="admcsv" hidden>Muat turun CSV</button><span class="msg" id="admmsg"></span></form>
+<div id="admout"></div></div></section>
 <iframe id="f-susun" title="Pereka susun atur" hidden></iframe>
 <iframe id="f-promosi" title="Promosi Freedome VR 2026" hidden></iframe>
 <script>
@@ -65,9 +104,13 @@ window.faSave=async(name,blob)=>{
  }catch(e){return e&&e.code==='declined'?'declined':'none';}
 };
 {
-const views=['utama','susun','promosi'],lazy={susun:'edit.html',promosi:'promo.html'};
+const views=['utama','susun','promosi'],lazy={utama:'home.html',susun:'edit.html',promosi:'promo.html'};
 function show(){
+ const adm=location.hash==='#pengunjung';document.getElementById('adm').hidden=!adm;
+ if(adm){for(const k of views)document.getElementById('f-'+k).hidden=true;return;}
+ if(!window.faIn)return;
  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'utama';
+ window.faLog&&window.faLog(v);
  for(const k of views){
   const f=document.getElementById('f-'+k),on=k===v;
   f.hidden=!on;
@@ -77,7 +120,39 @@ function show(){
  }
 }
 addEventListener('hashchange',show);
-show();
+window.faShow=show;
+}
+</script>
+<script>
+{const DB={url:'https://bkjsprihnjauwkwvikao.supabase.co',key:'sb_publishable_OteYDXojTIvCY7cC8TTX1g_jb6EdWqZ'},H={apikey:DB.key,Authorization:'Bearer '+DB.key,'Content-Type':'application/json'};
+ const $=id=>document.getElementById(id),ok=e=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)&&e.length<=120;
+ const rpc=(f,b)=>fetch(DB.url+'/rest/v1/rpc/'+f,{method:'POST',headers:H,body:JSON.stringify(b)});
+ const dev=()=>{const u=navigator.userAgent;return /iPad|Tablet/i.test(u)||(/Android/i.test(u)&&!/Mobile/i.test(u))?'tablet':/Mobi|iPhone|Android/i.test(u)?'telefon':'komputer';};
+ const q=new URLSearchParams(location.search),ref=(q.get('dari')||(document.referrer&&!document.referrer.includes(location.host)?(()=>{try{return new URL(document.referrer).host}catch(e){return ''}})():'')||'').slice(0,80);
+ let mail='';try{mail=localStorage.getItem('fa-email')||''}catch(e){}
+ const seen=new Set();
+ window.faLog=t=>{if(!mail||seen.has(t))return;seen.add(t);rpc('fa_log_visit',{p_email:mail,p_tab:t,p_device:dev(),p_lang:(window.faLang?faLang.get():'bm'),p_ref:ref}).catch(()=>{});};
+ const enter=()=>{window.faIn=true;$('gate').hidden=true;window.faShow();};
+ if(location.hash==='#pengunjung'){window.faShow();}
+ else if(ok(mail))enter();
+ else{$('gate').hidden=false;setTimeout(()=>$('gmail').focus(),50);}
+ $('gatef').onsubmit=e=>{e.preventDefault();const v=$('gmail').value.trim().toLowerCase();if(!ok(v)){$('gerr').textContent='Sila masukkan email yang betul.';return;}
+  mail=v;try{localStorage.setItem('fa-email',v)}catch(_){}$('gerr').textContent='';enter();};
+ addEventListener('hashchange',()=>{if(location.hash!=='#pengunjung'&&!window.faIn){if(ok(mail))enter();else $('gate').hidden=false;}});
+ /* hidden admin page: #pengunjung */
+ let rows=[];const fmt=d=>new Date(d).toLocaleString('ms-MY',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+ const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ $('admf').onsubmit=async e=>{e.preventDefault();$('admmsg').textContent='Memuatkan…';
+  try{const r=await rpc('fa_visits_list',{p_pw:$('admpw').value});if(!r.ok){const t=await r.text();$('admmsg').textContent=t.includes('wrong_password')?'Kata laluan salah.':t.includes('Could not find')||r.status===404?'Pangkalan data belum disediakan (jalankan SQL Pengunjung).':'Tidak berjaya ('+r.status+').';return;}
+   rows=await r.json();$('admmsg').textContent='';$('admcsv').hidden=!rows.length;
+   const by={};for(const v of rows){const p=by[v.email]||(by[v.email]={n:0,last:v.created_at,first:v.created_at,tabs:new Set(),dev:new Set()});p.n++;p.first=v.created_at;p.tabs.add(v.tab);p.dev.add(v.device);}
+   const people=Object.entries(by).sort((a,b)=>b[1].last.localeCompare(a[1].last));
+   const today=rows.filter(v=>new Date(v.created_at).toDateString()===new Date().toDateString()).length;
+   $('admout').innerHTML=`<div class="sum"><div><b>${people.length}</b>orang</div><div><b>${rows.length}</b>lawatan</div><div><b>${today}</b>lawatan hari ini</div></div>
+<h2>Setiap orang</h2><table><tr><th>Email</th><th>Lawatan</th><th>Kali pertama</th><th>Terakhir</th><th>Tab</th><th>Peranti</th></tr>${people.map(([m,p])=>`<tr><td>${esc(m)}</td><td>${p.n}</td><td>${fmt(p.first)}</td><td>${fmt(p.last)}</td><td>${esc([...p.tabs].join(', '))}</td><td>${esc([...p.dev].join(', '))}</td></tr>`).join('')}</table>
+<h2>Semua lawatan</h2><table><tr><th>Masa</th><th>Email</th><th>Tab</th><th>Peranti</th><th>Dari</th></tr>${rows.slice(0,500).map(v=>`<tr><td>${fmt(v.created_at)}</td><td>${esc(v.email)}</td><td>${esc(v.tab)}</td><td>${esc(v.device)}</td><td>${esc(v.ref)}</td></tr>`).join('')}</table>`;
+  }catch(err){$('admmsg').textContent='Tiada sambungan. Cuba lagi.';}};
+ $('admcsv').onclick=()=>{const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv='masa,email,tab,peranti,bahasa,dari\n'+rows.map(v=>[v.created_at,v.email,v.tab,v.device,v.lang,v.ref].map(c).join(',')).join('\n');window.faSave('pengunjung-freedome.csv',new Blob(['\ufeff'+csv],{type:'text/csv'}));};
 }
 </script>
 <script src="i18n.js"></script>
@@ -86,6 +161,7 @@ show();
 const paint=()=>{const l=faLang.get();b.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.dataset.l===l));b.title=l==='en'?'Tukar ke Bahasa Melayu':'Switch to English';};
 const send=f=>{try{f.contentWindow&&f.contentWindow.postMessage({faLang:faLang.get()},'*')}catch(e){}};
 b.onclick=()=>{faLang.set(faLang.get()==='en'?'bm':'en');paint();fr.forEach(send);};
+const g=document.getElementById('glang');g.appendChild(b.cloneNode(true)).removeAttribute('id');g.firstChild.onclick=()=>{b.click();g.firstChild.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.dataset.l===faLang.get()));};g.firstChild.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.dataset.l===faLang.get()));
 fr.forEach(f=>f.addEventListener('load',()=>send(f)));paint();}
 </script>
 </body>
