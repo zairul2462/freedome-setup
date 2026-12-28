@@ -127,10 +127,11 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;color:
 <span class="sp"></span>
 <button id="undo" title="Ctrl+Z">Undo</button>
 <button id="redo" title="Ctrl+Y">Redo</button>
-<select id="preset" style="width:auto;max-width:190px" aria-label="Contoh pelan"><option value="">Contoh pelan…</option><option value="a">A: Moo-nvasion + Arena VR (15 × 15 m)</option><option value="b">B: GTT + Moo-nvasion (12 × 13 m)</option></select>
+<select id="preset" style="width:auto;max-width:190px" aria-label="Contoh pelan"><option value="">Contoh pelan…</option><option value="main">Pelan Laman Utama (terkini)</option><option value="a">A: Moo-nvasion + Arena VR (15 × 15 m)</option><option value="b">B: GTT + Moo-nvasion (12 × 13 m)</option></select>
 <button id="clear">Kosongkan</button>
 <button id="code">Kod pelan</button>
 <button id="exp" class="on">Simpan gambar</button>
+<button id="pub" title="Untuk admin sahaja">Kemas kini Laman Utama</button>
 </div>
 <div id="drawbar" class="drawbar" hidden><span>Mod lukis laluan: klik titik pada grid; laluan ikut garis grid. Klik dua kali, Enter atau klik titik akhir sekali lagi untuk siap. Backspace = buang titik, Space = tukar arah selekoh, Esc = siap.</span><button id="drawdone">Siap</button></div>
 <p id="flash" class="ok" hidden style="margin:0 0 8px"></p>
@@ -146,6 +147,18 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;color:
 <p class="muted" style="margin:0 0 8px">Muat turun tidak dibenarkan di sini. Klik kanan pada gambar dan pilih <b>Simpan imej</b>, atau tekan lama di telefon.</p>
 <img id="expimg" alt="Gambar pelan susun atur" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px">
 <div class="row" style="margin-top:10px"><span style="flex:1"></span><button id="imgclose">Tutup</button></div>
+</div></div>
+
+<div class="modal" id="pubmodal"><div class="box">
+<h2>Kemas kini Laman Utama</h2>
+<p class="muted" style="margin:0 0 10px">Pelan ini akan dipaparkan di Laman Utama. Job dan tarikh menjadi tajuknya. Perlu kata laluan admin.</p>
+<form id="pubform" style="display:flex;flex-direction:column;gap:10px">
+<label>Job<input id="pjob" required maxlength="120" placeholder="Contoh: Karnival Sekolah SK Taman Melati" autocomplete="off"></label>
+<label>Tarikh<input id="pdate" type="date" required></label>
+<label>Kata laluan admin<input id="ppw" type="password" required autocomplete="current-password"></label>
+<div class="row"><button type="submit" id="psend" class="on">Kemas kini</button><span style="flex:1"></span><button type="button" id="pclose">Tutup</button></div>
+<p class="muted" id="pmsg" style="margin:0" role="status"></p>
+</form>
 </div></div>
 
 <div class="modal" id="modal"><div class="box">
@@ -454,12 +467,14 @@ $('snap').value=String(snap);$('snap').onchange=e=>{snap=parseFloat(e.target.val
 function undo(){if(!hist.length)return;fut.push(JSON.stringify(st));st=JSON.parse(hist.pop());cleanSel();render();}
 function redo(){if(!fut.length)return;hist.push(JSON.stringify(st));st=JSON.parse(fut.pop());cleanSel();render();}
 $('undo').onclick=undo;$('redo').onclick=redo;
-$('preset').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;push();st=v==='b'?presetB():preset();setSel([]);render();};
+$('preset').onchange=async e=>{const v=e.target.value;e.target.value='';if(!v)return;
+ if(v==='main'){const m=await fetchMain();if(!m){flash('Belum ada pelan di Laman Utama.');return;}push();st=JSON.parse(JSON.stringify(m.layout.st));setSel([]);render();flash('Dibuka: '+m.job);return;}
+ push();st=v==='b'?presetB():preset();setSel([]);render();};
 $('clear').onclick=()=>{push();st={hall:{...st.hall},grid:st.grid,items:[]};setSel([]);render();};
 function setView(v){view=v;$('vtop').classList.toggle('on',v==='top');$('viso').classList.toggle('on',v==='iso');$('top').toggleAttribute('hidden',v!=='top');$('iso').toggleAttribute('hidden',v!=='iso');render();}
 $('vtop').onclick=()=>setView('top');$('viso').onclick=()=>setView('iso');
 document.addEventListener('keydown',e=>{
- if(e.target.matches?.('input,textarea,select')||$('modal').classList.contains('open')||$('imgmodal').classList.contains('open'))return;
+ if(e.target.matches?.('input,textarea,select')||$('modal').classList.contains('open')||$('pubmodal').classList.contains('open')||$('imgmodal').classList.contains('open'))return;
  const k=e.key,lk=k.toLowerCase(),c=e.ctrlKey||e.metaKey;
  if(drawing){if(k==='Enter'||k==='Escape'){e.preventDefault();finishDraw();}else if(k==='Backspace'||k==='Delete'){e.preventDefault();drawing.pts.pop();render();}else if(k===' '){e.preventDefault();drawing.flip=!drawing.flip;render();}return;}
  if(c&&lk==='z'){e.preventDefault();e.shiftKey?redo():undo();return;}
@@ -514,7 +529,30 @@ $('ccopy').onclick=async()=>{try{await navigator.clipboard.writeText($('codetxt'
 $('cload').onclick=()=>{try{const s=JSON.parse($('codetxt').value);if(!s.hall||!Array.isArray(s.items))throw 0;s.items=s.items.filter(i=>T[i.type]).map(i=>({id:nid(),type:i.type,x:+i.x||0,y:+i.y||0,rot:+i.rot||0,w:+i.w||T[i.type].w,d:+i.d||T[i.type].d,n:String(i.n||T[i.type].n),...(Array.isArray(i.pts)?{pts:i.pts.map(p=>[+p[0]||0,+p[1]||0])}:{})})).map(fixRoute);push();st={hall:{w:+s.hall.w||15,d:+s.hall.d||15},grid:+s.grid||1,items:s.items};setSel([]);render();$('modal').classList.remove('open');}catch(e){$('cmsg').textContent='Kod tidak sah. Pastikan seluruh kod ditampal.';}};
 
 window.claude?.hot?.snapshot?.(()=>({st}));
-const start=()=>{st=load();render();};
+/* ===== publish to Laman Utama (Supabase; password checked in the database) ===== */
+const DB={url:'https://bkjsprihnjauwkwvikao.supabase.co',key:'sb_publishable_OteYDXojTIvCY7cC8TTX1g_jb6EdWqZ'};
+const dbH={apikey:DB.key,Authorization:'Bearer '+DB.key,'Content-Type':'application/json'};
+async function fetchMain(){try{const r=await fetch(DB.url+'/rest/v1/fa_published?select=id,job,job_date,layout&order=created_at.desc&limit=1',{headers:dbH});if(!r.ok)return null;const a=await r.json();return a[0]||null;}catch(e){return null;}}
+function snapSVG(id){const svg=$(id),vb=svg.getAttribute('viewBox');return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" font-family="Inter,Arial,sans-serif">${id==='top'?'<rect x="-50" y="-50" width="500" height="500" fill="#ffffff"/>':''}${svg.innerHTML}</svg>`;}
+function buildPub(){
+ const keep=[selS,sel,view,unit];selS=new Set();sel=null;box=null;unit='m';
+ const chk=checks();renderTop(chk);const top=snapSVG('top');renderIso();const iso=snapSVG('iso');renderSide(chk);
+ const stats=[...$('stats').querySelectorAll('dt')].map(dt=>[dt.textContent,dt.nextElementSibling.textContent]);
+ const items=st.items.filter(i=>!i.pts&&T[i.type]).map(i=>({n:i.n||T[i.type].n,type:i.type,size:T[i.type].k==='person'?'':LL(i.w,i.d)}));
+ [selS,sel,view,unit]=keep;render();
+ return{st:JSON.parse(JSON.stringify(st)),svgTop:top,svgIso:iso,stats,items,hall:LL(st.hall.w,st.hall.d),area:AR(st.hall.w*st.hall.d)};
+}
+$('pub').onclick=()=>{if(!$('pdate').value)$('pdate').value=new Date().toLocaleDateString('en-CA');$('pmsg').textContent='';$('pubmodal').classList.add('open');setTimeout(()=>$('pjob').focus(),50);};
+$('pclose').onclick=()=>{$('pubmodal').classList.remove('open');$('ppw').value='';};
+$('pubform').onsubmit=async e=>{e.preventDefault();const b=$('psend');b.disabled=true;$('pmsg').textContent='Menghantar…';
+ try{const layout=buildPub();
+  const r=await fetch(DB.url+'/rest/v1/rpc/fa_publish',{method:'POST',headers:dbH,body:JSON.stringify({p_pw:$('ppw').value,p_job:$('pjob').value.trim(),p_date:$('pdate').value,p_layout:layout})});
+  if(r.ok){$('pmsg').textContent='Siap. Laman Utama sudah dikemas kini.';$('ppw').value='';flash('Laman Utama dikemas kini: '+$('pjob').value.trim());try{const fr=window.parent&&window.parent.document.getElementById('f-utama');if(fr)fr.contentWindow.location.reload();}catch(_){}}
+  else{const t=await r.text();$('pmsg').textContent=/wrong_password/.test(t)?'Kata laluan salah.':/fa_publish|404|PGRST202/.test(t+r.status)?'Pangkalan data belum disediakan (jalankan SQL persediaan).':'Tidak berjaya ('+r.status+'). Cuba lagi.';}
+ }catch(err){$('pmsg').textContent='Tiada sambungan. Cuba lagi.';}
+ b.disabled=false;};
+const start=async()=>{let fresh=false;try{fresh=!window.claude?.hot?.data?.st&&!localStorage.getItem('fa-layout-v1');}catch(_){}st=load();render();
+ if(fresh){const m=await fetchMain();if(m&&m.layout&&m.layout.st){st=JSON.parse(JSON.stringify(m.layout.st));render();}}};
 window.claude?.hot?.ready?window.claude.hot.ready(()=>start()):start();
 }
 </script>

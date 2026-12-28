@@ -50,6 +50,16 @@ body.solo header,body.solo .card:not(.on){display:none}
 body.solo .cards{grid-template-columns:minmax(0,560px);justify-content:center;padding-top:16px}
 body.solo .card.plan.on{grid-column:auto}
 body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
+#pub{grid-column:1/-1!important}
+#pub .pgrid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)!important}
+#pub .side{display:flex!important;flex-direction:column;gap:14px}
+#pub .fig img{display:block;width:100%;height:auto;border-radius:6px}
+.pubbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pubbar button,.pubbar select{font:600 13.5px Inter,sans-serif;min-height:38px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--soft,#2c1a56);color:var(--ink);cursor:pointer}
+.pubbar select{max-width:260px}
+.pubbar .sp{flex:1}
+#pubstats dd,#pubitems dd{font-variant-numeric:tabular-nums}
+@media(max-width:900px){#pub .pgrid{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 <link rel="stylesheet" href="theme.css">
 </head>
@@ -70,6 +80,18 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 </header>
 
 <main class="wrap cards">
+
+<article class="card plan" id="pub" hidden>
+<div class="top"><div><span class="tag" style="background:#c026d3">Pelan acara terkini</span><h2 id="pubjob"></h2></div><div class="num" id="pubdate"></div></div>
+<div class="pubbar"><button type="button" data-v="top" class="on" aria-pressed="true">Pandangan atas</button><button type="button" data-v="iso" aria-pressed="false">3D</button><select id="pubpick" aria-label="Pilih job lain"></select><span class="sp"></span><button type="button" id="pubdl">Muat turun gambar</button></div>
+<div class="pgrid">
+<div class="fig"><img id="pubimg" alt="Pelan acara"></div>
+<div class="side">
+<div><h3>Saiz</h3><dl id="pubitems"></dl></div>
+<div><h3>Kiraan</h3><dl id="pubstats"></dl></div>
+</div>
+</div>
+</article>
 
 
 <article class="card" id="total">
@@ -360,6 +382,33 @@ scene('f-arena',{W:10,D:6,Hm:2.1,floor:'#e3ebf6',edge:'#1f6fd1',dimX:'10 m (33 f
 
 const B=[['Arena',60,'#1f6fd1'],['GTT',36,'#c88a00'],['Moo-nvasion',32,'#7b3fd6'],['Sokongan',28,'#2f3a4a']];
 document.getElementById('bars').innerHTML=B.map(([n,v,c])=>`<div class="bar"><span>${n}</span><i style="width:${v/60*100}%;background:${c}"></i><b>${v} m²</b></div>`).join('');
+
+/* ===== published plan from the editor (Supabase, read-only here) ===== */
+{const DB={url:'https://bkjsprihnjauwkwvikao.supabase.co',key:'sb_publishable_OteYDXojTIvCY7cC8TTX1g_jb6EdWqZ'},H={apikey:DB.key,Authorization:'Bearer '+DB.key};
+ const $=id=>document.getElementById(id);let cur=null,pv='top';
+ const fmtD=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
+ const dlRows=(el,rows)=>{el.replaceChildren(...rows.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d];}));};
+ const svgUrl=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ function show(){if(!cur)return;const L=cur.layout||{};$('pubjob').textContent=cur.job;$('pubdate').innerHTML='';$('pubdate').append(fmtD(cur.job_date));const sm=document.createElement('small');sm.textContent=L.hall?'Dewan '+L.hall:'';$('pubdate').append(sm);
+  $('pubimg').src=svgUrl(pv==='top'?L.svgTop:L.svgIso);$('pubimg').alt='Pelan '+cur.job+(pv==='top'?', pandangan atas':', pandangan 3D');
+  const seen={},rows=[];for(const it of L.items||[]){if(!it.size)continue;const k=it.n+'|'+it.size;if(seen[k]){seen[k][2]++;continue;}seen[k]=[it.n,it.size,1];rows.push(seen[k]);}
+  dlRows($('pubitems'),[['Dewan',(L.hall||'')+(L.area?' · '+L.area:'')],...rows.map(([n,z,c])=>[c>1?n+' × '+c:n,z])]);dlRows($('pubstats'),L.stats||[]);
+  document.querySelectorAll('.pubbar [data-v]').forEach(b=>{const on=b.dataset.v===pv;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
+ async function loadOne(id){const r=await fetch(DB.url+'/rest/v1/fa_published?select=id,job,job_date,layout&id=eq.'+encodeURIComponent(id),{headers:H});const a=await r.json();if(a[0]){cur=a[0];show();}}
+ (async()=>{try{const r=await fetch(DB.url+'/rest/v1/fa_published?select=id,job,job_date&order=created_at.desc&limit=30',{headers:H});if(!r.ok)return;const list=await r.json();if(!list.length)return;
+  $('pubpick').replaceChildren(...list.map(j=>{const o=document.createElement('option');o.value=j.id;o.textContent=j.job+' · '+fmtD(j.job_date);return o;}));$('pubpick').hidden=list.length<2;
+  await loadOne(list[0].id);$('pub').hidden=false;}catch(e){}})();
+ $('pubpick').onchange=e=>loadOne(e.target.value);
+ document.querySelectorAll('.pubbar [data-v]').forEach(b=>b.onclick=()=>{pv=b.dataset.v;show();});
+ $('pubdl').onclick=async()=>{if(!cur)return;const b=$('pubdl');b.disabled=true;try{
+  const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=$('pubimg').src;});
+  const W=2400,h=Math.round(W*(img.naturalHeight||img.height)/(img.naturalWidth||img.width||1))||1600,head=130,cv=document.createElement('canvas');cv.width=W;cv.height=h+head;const c=cv.getContext('2d');
+  c.fillStyle='#fff';c.fillRect(0,0,W,h+head);c.fillStyle='#15181f';c.font='800 46px Inter,Arial,sans-serif';c.fillText(cur.job,48,68);c.fillStyle='#5d6472';c.font='28px Inter,Arial,sans-serif';c.fillText(fmtD(cur.job_date)+' · Dewan '+(cur.layout.hall||'')+' · '+(pv==='top'?'Pandangan atas':'Pandangan 3D'),48,110);c.drawImage(img,0,head,W,h);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png')),name=('pelan-'+cur.job+'-'+cur.job_date).replace(/[^\w.-]+/g,'-').slice(0,80)+'.png';
+  let res='none';try{if(window.parent!==window&&window.parent.faSave)res=await window.parent.faSave(name,blob);}catch(_){}
+  if(res!=='saved'&&res!=='declined'){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();}
+ }catch(e){}b.disabled=false;};
+}
 
 const q=new URLSearchParams(location.search),only=q.get('only');
 if(only&&document.getElementById(only)){document.body.classList.add('solo');if(only.startsWith('plan'))document.body.classList.add('wide');document.getElementById(only).classList.add('on');document.documentElement.dataset.theme='light';}
