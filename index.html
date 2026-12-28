@@ -21,11 +21,16 @@ nav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#ff
 nav a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 iframe{flex:1;width:100%;border:0;display:block}
 iframe[hidden]{display:none}
+nav{background:rgba(9,5,20,.92)!important;border-bottom:1px solid rgba(176,128,255,.35)!important;box-shadow:0 2px 20px rgba(168,85,247,.25);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:10px}.brand img{display:block;height:34px;width:auto;filter:drop-shadow(0 0 10px rgba(168,85,247,.6))}.brand small{font:900 11px/1 Orbitron,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7df3ff;font-style:normal}
+nav a{background:rgba(44,26,86,.6);border-color:rgba(176,128,255,.35)!important;color:#f2edff!important}
+iframe{background:#07040f}
 </style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <nav>
-<span class="brand">Freedome Arena</span>
+<span class="brand"><img src="assets/freedome.png" alt="Freedome" height="34"><small>Arena · Setup</small></span>
 <a href="#utama" id="t-utama">Utama</a>
 <a href="#susun" id="t-susun">Susun sendiri</a>
 <a href="#promosi" id="t-promosi">Promosi</a>

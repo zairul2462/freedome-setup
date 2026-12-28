@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap');
+/* Freedome VR 2026 look: dark purple neon, taken from the product brochure */
+:root,:root[data-theme]{color-scheme:dark;--bg:#07040f;--card:rgba(22,12,46,.80);--ink:#f2edff;--mute:#b9addb;--line:rgba(176,128,255,.30);--soft:rgba(44,26,86,.75);--acc:#a855f7;--acc2:#22d3ee;--hot:#ff3da5}
+html{background:#07040f}
+body{background:#07040f url(assets/bg.jpg) center top/cover fixed;color:var(--ink)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 45% at 10% 0%,rgba(168,85,247,.28),transparent 70%),radial-gradient(45% 40% at 100% 100%,rgba(255,61,165,.16),transparent 70%),linear-gradient(rgba(7,4,15,.50),rgba(7,4,15,.82))}
+::selection{background:#a855f7;color:#fff}
+
+/* panels */
+.card,.box,.stage,.pg{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:0 0 0 1px rgba(168,85,247,.06),0 12px 32px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.04);backdrop-filter:blur(8px)}
+.card:hover{border-color:rgba(176,128,255,.55)!important}
+.tag{box-shadow:0 0 14px rgba(168,85,247,.45);letter-spacing:.02em}
+.card h2,header h1,.hero h1{color:#fff;text-shadow:0 0 18px rgba(168,85,247,.55)}
+.num{background:linear-gradient(90deg,#7df3ff,#c08bff 55%,#ff7ac8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num small{-webkit-text-fill-color:var(--mute)}
+.fig{background:#f7f6fd!important;border:1px solid rgba(176,128,255,.45)!important;box-shadow:0 0 18px rgba(168,85,247,.18)}
+.kicker,.sec{font:900 12px/1.2 Orbitron,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7df3ff;text-shadow:0 0 10px rgba(34,211,238,.6);margin:0}
+
+/* controls */
+button.on,.btn,nav a[aria-current=page]{background:linear-gradient(90deg,#7c3aed,#c026d3)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 0 16px rgba(192,38,211,.45)}
+button:hover,nav a:hover{border-color:#c08bff}
+input,select,textarea,kbd{background:var(--soft)!important;color:var(--ink)!important;border-color:var(--line)!important}
+select option{background:#1a0f33;color:#f2edff}
+ul.warn li{color:#ff8a8a!important}
+.ok{color:#5ef0a0!important}
+
+/* game banners (logos from the brochure) */
+.banners{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.banner{display:block;border-radius:10px;overflow:hidden;border:1px solid rgba(176,128,255,.5);box-shadow:0 0 16px rgba(168,85,247,.25)}
+.banner img{display:block;width:100%;aspect-ratio:2.6;object-fit:cover}
+.banner:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+
+/* hero on Utama */
+.hero{position:relative;margin-top:18px;padding:26px 26px 22px!important;border-radius:16px;border:1px solid rgba(176,128,255,.45);background:linear-gradient(90deg,rgba(7,4,15,.92) 0%,rgba(7,4,15,.65) 48%,rgba(7,4,15,.25)),url(assets/hero.jpg) center/cover;box-shadow:0 0 40px rgba(168,85,247,.25);display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:14px 26px;align-items:center;margin-bottom:18px}
+.hero .logo{width:min(240px,40vw);height:auto;filter:drop-shadow(0 0 18px rgba(168,85,247,.55))}
+.hero h1{font-size:clamp(26px,3.4vw,40px)}
+.hero p{color:#d9d0f5!important;max-width:70ch;margin:8px 0 0}
+.games{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:6px}
+.games a{display:block;text-decoration:none;color:#fff;border-radius:12px;overflow:hidden;border:1px solid rgba(176,128,255,.5);background:rgba(15,8,32,.8);transition:transform .15s,box-shadow .15s}
+.games a:hover,.games a:focus-visible{transform:translateY(-2px);box-shadow:0 0 22px rgba(192,38,211,.55);outline:none}
+.games img{display:block;width:100%;aspect-ratio:2.6;object-fit:cover}
+.games span{display:flex;justify-content:space-between;gap:8px;padding:7px 11px;font:700 13px/1.3 Inter,sans-serif}
+.games span b{font:900 11px/1.3 Orbitron,sans-serif;letter-spacing:.08em;color:#7df3ff}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}}
+header p{text-shadow:0 1px 6px #000,0 0 2px #000}

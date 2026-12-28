@@ -51,11 +51,22 @@ body.solo .cards{grid-template-columns:minmax(0,560px);justify-content:center;pa
 body.solo .card.plan.on{grid-column:auto}
 body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 </style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
-<header class="wrap">
-<h1>Freedome Arena: susun atur ruang</h1>
+<header class="wrap hero">
+<img class="logo" src="assets/freedome-big.png" alt="FREEDOME">
+<div>
+<p class="kicker">Immersive VR &amp; Mixed Reality Gaming Experience</p>
+<h1>Susun atur ruang acara</h1>
 <p>Dilukis ikut skala: setiap petak lantai = 1 m. Manusia dilukis ikut ketinggian sebenar: dewasa 1.75 m, kanak-kanak 1.2 m (penanda merah).</p>
+</div>
+<nav class="games" aria-label="Permainan">
+<a href="#gtt"><img src="assets/logo-gtt.jpg" alt="Gaza Time Tunnel"><span>Gaza Time Tunnel<b>6 × 6 M</b></span></a>
+<a href="#arena"><img src="assets/logo-lasertag.jpg" alt="Laser Tag Team Battle"><span>Laser Tag<b>15 × 15 M</b></span></a>
+<a href="#arena"><img src="assets/logo-zombie.jpg" alt="Zombie Mode: The Tower"><span>Zombie: The Tower<b>15 × 15 M</b></span></a>
+<a href="#moo"><img src="assets/logo-moo.jpg" alt="Moo-nvasion"><span>Moo-nvasion<b>8 × 4 M</b></span></a>
+</nav>
 </header>
 
 <main class="wrap cards">
@@ -77,38 +88,41 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 
 <article class="card" id="gtt">
 <div class="top"><div><span class="tag" style="background:#c88a00">GTT · VR penuh</span><h2>Gaza Time Tunnel</h2></div><div class="num">36 m²<small>6 × 6 m</small></div></div>
-<div class="shots"><a href="games/gtt.jpg" target="_blank" rel="noopener"><img src="games/gtt.jpg" alt="Poster Gaza Time Tunnel" loading="lazy"></a></div>
+<div class="banners"><a class="banner" href="games/gtt.jpg" target="_blank" rel="noopener" title="Buka poster penuh"><img src="assets/logo-gtt.jpg" alt="Poster Gaza Time Tunnel"></a></div>
 <div class="fig" id="f-gtt"></div>
 <dl>
 <dt>Saiz</dt><dd>6 m × 6 m (20 × 20 kaki)</dd>
 <dt>Lantai</dt><dd>Rata, kosong sepenuhnya</dd>
 <dt>Tepi</dt><dd>Penghadang tali, 1 pintu masuk</dd>
 <dt>Staf</dt><dd>1 orang di tepi</dd>
+<dt>Sesi</dt><dd>15 minit · 6 lokasi · BM / English</dd>
 </dl>
 <ul><li>Pemain tidak nampak bilik sebenar: tiada apa-apa di dalam kawasan, tiada kabel atau perabot.</li></ul>
 </article>
 
 <article class="card" id="arena">
 <div class="top"><div><span class="tag" style="background:#1f6fd1">Laser Tag · Zombie · VR penuh</span><h2>Arena pertempuran</h2></div><div class="num">225 m²<small>15 × 15 m</small></div></div>
-<div class="shots"><a href="games/lasertag.jpg" target="_blank" rel="noopener"><img src="games/lasertag.jpg" alt="Poster Laser Tag Team Battle" loading="lazy"></a><a href="games/zombie.jpg" target="_blank" rel="noopener"><img src="games/zombie.jpg" alt="Poster Zombie Mode: The Tower" loading="lazy"></a></div>
+<div class="banners"><a class="banner" href="games/lasertag.jpg" target="_blank" rel="noopener" title="Buka poster penuh"><img src="assets/logo-lasertag.jpg" alt="Poster Laser Tag Team Battle"></a><a class="banner" href="games/zombie.jpg" target="_blank" rel="noopener" title="Buka poster penuh"><img src="assets/logo-zombie.jpg" alt="Poster Zombie Mode: The Tower"></a></div>
 <div class="fig" id="f-arena"></div>
 <dl>
 <dt>Saiz</dt><dd>15 m × 15 m (49 × 49 kaki), saiz penuh</dd>
 <dt>Lantai</dt><dd>Rata, terbuka, tiada tiang</dd>
 <dt>Tepi</dt><dd>Penghadang sekeliling, 1 pintu masuk</dd>
 <dt>Permainan</dt><dd>Laser Tag dan Zombie berkongsi arena</dd>
+<dt>Laser Tag</dt><dd>Team Battle / Deathmatch, min 4 pemain, 3 pusingan × 5 min</dd>
+<dt>Zombie</dt><dd>The Tower, 4 tingkat, hingga 4 pemain, 15–20 min</dd>
 </dl>
 <ul><li>Pemain berlari dan berpusing: lantai mesti kosong. Dinding dan tempat berlindung hanya muncul dalam headset.</li></ul>
 </article>
 
 <article class="card" id="moo">
 <div class="top"><div><span class="tag" style="background:#7b3fd6">Moo-nvasion · Realiti campuran</span><h2>Permainan atas meja</h2></div><div class="num">32 m²<small>8 × 4 m</small></div></div>
-<div class="shots"><a href="games/moo.jpg" target="_blank" rel="noopener"><img src="games/moo.jpg" alt="Poster Moo-nvasion" loading="lazy"></a></div>
+<div class="banners"><a class="banner" href="games/moo.jpg" target="_blank" rel="noopener" title="Buka poster penuh"><img src="assets/logo-moo.jpg" alt="Poster Moo-nvasion"></a></div>
 <div class="fig" id="f-moo"></div>
 <dl>
 <dt>Saiz</dt><dd>8 m × 4 m (26 × 13 kaki)</dd>
 <dt>Meja</dt><dd>3 (A, B, C), setiap satu 3 × 3 kaki (0.91 m), tinggi 75 cm</dd>
-<dt>Pemain</dt><dd>1 hingga 4 setiap meja</dd>
+<dt>Pemain</dt><dd>1 hingga 4 setiap meja, 3 tahap</dd>
 <dt>Ruang</dt><dd>Kira-kira 1.5 m kosong sekeliling setiap meja</dd>
 </dl>
 <ul><li>Permainan berlaku di atas meja. Cahaya yang cukup dan sekata membantu headset mengesan meja.</li></ul>
@@ -122,6 +136,19 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 <dt>Guna</dt><dd>1 kaunter · 1 laptop teknikal · 2 pengecas</dd>
 <dt>Soket</dt><dd>Meja laptop + kedua-dua meja pengecas</dd>
 <dt>Letak</dt><dd>Kaunter di pintu masuk; laptop dan pengecas di belakang, dekat arena</dd>
+</dl>
+</article>
+
+<article class="card" id="spec">
+<div class="top"><div><span class="tag" style="background:#0e7490">Dari risalah</span><h2>Spesifikasi teknikal</h2></div><div class="num">Quest 3<small>semua permainan</small></div></div>
+<dl>
+<dt>Set kepala</dt><dd>Meta Quest 3, kandungan dimuatkan dalam peranti</dd>
+<dt>Audio</dt><dd>Audio ruang terbina dalam set kepala</dd>
+<dt>Kawalan</dt><dd>Komputer riba untuk mula sesi dan pantau operasi</dd>
+<dt>Pengecasan</dt><dd>Stesen pengecasan berpusat untuk set kepala</dd>
+<dt>Kebersihan</dt><dd>Penutup muka pakai buang dan lap pembasmi kuman</dd>
+<dt>Rangkaian</dt><dd>Satu Wi-Fi tempatan untuk semua peranti dan sistem kawalan</dd>
+<dt>Sesi</dt><dd>Satu sistem kawalan untuk giliran sesi VR</dd>
 </dl>
 </article>
 
