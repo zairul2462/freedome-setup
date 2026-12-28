@@ -42,7 +42,7 @@ const D={
 'Satu Wi-Fi tempatan untuk semua peranti dan sistem kawalan':'One local Wi-Fi for all devices and the control system',
 'Satu sistem kawalan untuk giliran sesi VR':'One control system for VR session queues',
 'Cadangan pelan dan susun atur teknikal bagi saiz 15 m × 15 m (49 × 49 ft)':'Suggested plans and technical layouts for a 15 m × 15 m (49 × 49 ft) space',
-'Pelan dewan A':'Hall plan A','Pelan dewan B':'Hall plan B','Ruang menunggu':'Waiting area','ruang menunggu':'waiting area','Menunggu':'Waiting',
+'Pelan dewan A (cadangan)':'Hall plan A (suggested)','Pelan dewan B (cadangan)':'Hall plan B (suggested)','Ruang menunggu':'Waiting area','ruang menunggu':'waiting area','Menunggu':'Waiting',
 'Laptop':'Laptop','Pengecas ×2':'Chargers ×2','Laluan pengunjung':'Visitor route','di depan kanan.':'at the front right.',
 'Kaunter pendaftaran':'Registration counter','terus di sebelah pintu masuk.':'right next to the entrance.',
 'Dari kaunter, ikut anak panah ke':'From the counter, follow the arrows to','(kiri) atau ke':'(left) or to','(belakang).':'(back).','(belakang kiri).':'(back left).',
