@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promosi Freedome VR 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f7,#0f1217);--card:light-dark(#ffffff,#181c23);--ink:light-dark(#15181f,#eef0f4);--mute:light-dark(#5d6472,#a3aab6);--line:light-dark(#e2e5ea,#2a303a);--acc:#e0701b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:0 18px}
+header{padding:28px 0 18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font:800 italic clamp(28px,3.6vw,40px)/1.1 "Exo 2",Inter,sans-serif;margin:0}
+header p{margin:8px 0 0;color:var(--mute);font-size:14.5px;max-width:70ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}
+.btn:focus-visible,.pg:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;padding:0 0 32px;list-style:none;margin:0}
+.pg{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);cursor:zoom-in;font:inherit;color:inherit;text-align:start}
+.pg img{display:block;width:100%;aspect-ratio:842/595;object-fit:cover;background:#111}
+.pg span{display:block;padding:8px 12px;font-weight:600;font-size:13.5px}
+.pg span small{color:var(--mute);font-weight:600;margin-right:6px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh;color:#fff}
+dialog::backdrop{background:rgb(0 0 0/.85)}
+dialog img{display:block;max-width:96vw;max-height:84vh;border-radius:8px}
+.lb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.lb button{min-height:44px;min-width:44px;padding:0 16px;border-radius:99px;border:1px solid #fff5;background:#0008;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="wrap">
+<div>
+<h1>Promosi Freedome VR 2026</h1>
+<p>Risalah produk: pengenalan, spesifikasi teknikal dan poster setiap permainan. Klik mana-mana muka untuk besarkan.</p>
+</div>
+<a class="btn" href="promo/Freedome-VR-2026.pdf" download>Muat turun PDF (14 muka)</a>
+</header>
+<main class="wrap"><ul class="grid" id="grid"></ul></main>
+<dialog id="lb" aria-label="Muka risalah">
+<img id="big" alt="">
+<div class="lb"><button id="prev" aria-label="Muka sebelum">‹</button><span id="cap"></span><span><button id="next" aria-label="Muka seterusnya">›</button> <button id="close">Tutup</button></span></div>
+</dialog>
+<script>
+{
+const names=['Muka depan','Pengenalan Freedome','Potensi pengalaman imersif','Spesifikasi teknikal','Semua permainan','Laser Tag: Team Battle','Laser Tag: pilih pertempuran','Zombie Mode: The Tower','Tower Outbreak: 4 tingkat','Moo-nvasion','Moo-nvasion: cara main','Gaza Time Tunnel','GTT: sorotan perjalanan','Media sosial'];
+const n=i=>String(i+1).padStart(2,'0'),$=id=>document.getElementById(id);
+$('grid').innerHTML=names.map((t,i)=>`<li><button class="pg" data-i="${i}"><img src="promo/t${n(i)}.jpg" alt="${t}" loading="lazy"><span><small>${i+1}</small>${t}</span></button></li>`).join('');
+let cur=0;
+const open=i=>{cur=(i+names.length)%names.length;$('big').src=`promo/p${n(cur)}.jpg`;$('big').alt=names[cur];$('cap').textContent=`${cur+1} / ${names.length} · ${names[cur]}`;if(!$('lb').open)$('lb').showModal();};
+$('grid').onclick=e=>{const b=e.target.closest('.pg');if(b)open(+b.dataset.i);};
+$('prev').onclick=()=>open(cur-1);$('next').onclick=()=>open(cur+1);$('close').onclick=()=>$('lb').close();
+$('lb').onclick=e=>{if(e.target===$('lb'))$('lb').close();};
+addEventListener('keydown',e=>{if(!$('lb').open)return;if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1);});
+}
+</script>
+</body>
+</html>

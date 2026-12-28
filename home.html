@@ -24,6 +24,10 @@ header p{margin:8px 0 0;color:var(--mute);max-width:75ch;font-size:14.5px}
 h2{font-size:24px;margin-top:8px}
 .num{font-size:28px;text-align:end;white-space:nowrap}
 .num small{display:block;font:600 13px/1.4 Inter,sans-serif;color:var(--mute);font-style:normal;margin-top:2px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.shots a{display:block;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.shots a:focus-visible{outline:2px solid #e0701b;outline-offset:2px}
+.shots img{display:block;width:100%;aspect-ratio:1.414;object-fit:cover;background:#111}
 .fig{background:#fbfcfd;border:1px solid var(--line);border-radius:9px;padding:4px}
 .fig svg{display:block;width:100%;height:auto}
 dl{margin:0;display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:7px 16px;font-size:14px;line-height:1.45}
@@ -73,6 +77,7 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 
 <article class="card" id="gtt">
 <div class="top"><div><span class="tag" style="background:#c88a00">GTT · VR penuh</span><h2>Gaza Time Tunnel</h2></div><div class="num">36 m²<small>6 × 6 m</small></div></div>
+<div class="shots"><a href="games/gtt.jpg" target="_blank" rel="noopener"><img src="games/gtt.jpg" alt="Poster Gaza Time Tunnel" loading="lazy"></a></div>
 <div class="fig" id="f-gtt"></div>
 <dl>
 <dt>Saiz</dt><dd>6 m × 6 m (20 × 20 kaki)</dd>
@@ -85,6 +90,7 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 
 <article class="card" id="arena">
 <div class="top"><div><span class="tag" style="background:#1f6fd1">Laser Tag · Zombie · VR penuh</span><h2>Arena pertempuran</h2></div><div class="num">225 m²<small>15 × 15 m</small></div></div>
+<div class="shots"><a href="games/lasertag.jpg" target="_blank" rel="noopener"><img src="games/lasertag.jpg" alt="Poster Laser Tag Team Battle" loading="lazy"></a><a href="games/zombie.jpg" target="_blank" rel="noopener"><img src="games/zombie.jpg" alt="Poster Zombie Mode: The Tower" loading="lazy"></a></div>
 <div class="fig" id="f-arena"></div>
 <dl>
 <dt>Saiz</dt><dd>15 m × 15 m (49 × 49 kaki), saiz penuh</dd>
@@ -97,6 +103,7 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 
 <article class="card" id="moo">
 <div class="top"><div><span class="tag" style="background:#7b3fd6">Moo-nvasion · Realiti campuran</span><h2>Permainan atas meja</h2></div><div class="num">32 m²<small>8 × 4 m</small></div></div>
+<div class="shots"><a href="games/moo.jpg" target="_blank" rel="noopener"><img src="games/moo.jpg" alt="Poster Moo-nvasion" loading="lazy"></a></div>
 <div class="fig" id="f-moo"></div>
 <dl>
 <dt>Saiz</dt><dd>8 m × 4 m (26 × 13 kaki)</dd>

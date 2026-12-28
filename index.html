@@ -28,9 +28,11 @@ iframe[hidden]{display:none}
 <span class="brand">Freedome Arena</span>
 <a href="#utama" id="t-utama">Utama</a>
 <a href="#susun" id="t-susun">Susun sendiri</a>
+<a href="#promosi" id="t-promosi">Promosi</a>
 </nav>
 <iframe id="f-utama" src="home.html" title="Susun atur ruang"></iframe>
 <iframe id="f-susun" title="Pereka susun atur" hidden></iframe>
+<iframe id="f-promosi" title="Promosi Freedome VR 2026" hidden></iframe>
 <script>
 /* file saving for the editor frame */
 window.faSave=async(name,blob)=>{
@@ -42,7 +44,7 @@ window.faSave=async(name,blob)=>{
  }catch(e){return e&&e.code==='declined'?'declined':'none';}
 };
 {
-const views=['utama','susun'];
+const views=['utama','susun','promosi'],lazy={susun:'edit.html',promosi:'promo.html'};
 function show(){
  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'utama';
  for(const k of views){
@@ -50,7 +52,7 @@ function show(){
   f.hidden=!on;
   document.getElementById('t-'+k).toggleAttribute('aria-current',on);
   if(on)document.getElementById('t-'+k).setAttribute('aria-current','page');
-  if(on&&k==='susun'&&!f.getAttribute('src'))f.setAttribute('src','edit.html');
+  if(on&&lazy[k]&&!f.getAttribute('src'))f.setAttribute('src',lazy[k]);
  }
 }
 addEventListener('hashchange',show);
