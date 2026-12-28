@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap');
+[hidden]{display:none!important}
 /* Freedome VR 2026 look: dark purple neon, taken from the product brochure */
 :root,:root[data-theme]{color-scheme:dark;--bg:#07040f;--card:rgba(22,12,46,.80);--ink:#f2edff;--mute:#b9addb;--line:rgba(176,128,255,.30);--soft:rgba(44,26,86,.75);--acc:#a855f7;--acc2:#22d3ee;--hot:#ff3da5}
 html{background:#07040f}
