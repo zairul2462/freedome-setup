@@ -341,7 +341,7 @@ function top2(el,M){
   if(z.bar){const G=gapSeg(z),pts=[[z.x,z.y],[z.x+z.w,z.y],[z.x+z.w,z.y+z.d],[z.x,z.y+z.d]];let d='';
    for(let s=0;s<4;s++){const a=pts[s],e=pts[(s+1)%4];if(G&&G.side===s){d+=`M${a[0]} ${a[1]}L${f(G.a[0])} ${f(G.a[1])}M${f(G.e[0])} ${f(G.e[1])}L${e[0]} ${e[1]}`;}else d+=`M${a[0]} ${a[1]}L${e[0]} ${e[1]}`;}
    g+=`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${f(fs*.28)}" stroke-linecap="square"/>`;
-   if(G){const out=[[0,-1],[1,0],[0,1],[-1,0]][G.side];g+=T(G.c[0]+out[0]*fs*1.3,G.c[1]+out[1]*fs*1.3+fs*.35,'Masuk',{s:fs*.85,c:O,a:out[0]?(out[0]>0?'start':'end'):'middle'});}}
+   if(G){const out=[[0,-1],[1,0],[0,1],[-1,0]][G.side];g+=out[0]?T(G.c[0]+out[0]*fs*.75,G.c[1],'Masuk',{s:fs*.85,c:O,rot:out[0]>0?90:-90}):T(G.c[0],G.c[1]+out[1]*fs*1.3+fs*.35,'Masuk',{s:fs*.85,c:O});}}
   if(z.name&&z.t2!==false){const zs=z.dash?.8:1.05,tx=z.x+fs*.5,ty=z.y+fs*1.35*zs;g+=T(tx,ty,z.name,{s:fs*zs,w:800,a:'start',c:z.lc||INK});if(z.sub)g+=T(tx,ty+fs*1.15,z.sub,{s:fs*.8,w:600,a:'start',c:'#5d6472'});}
  }
  for(const t of M.tables||[]){g+=`<rect x="${f(t.x)}" y="${f(t.y)}" width="${f(t.w)}" height="${f(t.d)}" rx="${f(Math.min(t.w,t.d)*.08)}" fill="${t.top||'#e2e5ea'}" stroke="#5d6472" stroke-width="${f(fs*.07)}"/>`;
@@ -447,5 +447,6 @@ const q=new URLSearchParams(location.search),only=q.get('only');
 if(only&&document.getElementById(only)){document.body.classList.add('solo');if(only.startsWith('plan'))document.body.classList.add('wide');document.getElementById(only).classList.add('on');document.documentElement.dataset.theme='light';}
 }
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>

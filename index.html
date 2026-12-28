@@ -25,6 +25,10 @@ nav{background:rgba(9,5,20,.92)!important;border-bottom:1px solid rgba(176,128,2
 .brand{display:flex;align-items:center;gap:10px}.brand img{display:block;height:34px;width:auto;filter:drop-shadow(0 0 10px rgba(168,85,247,.6))}.brand small{font:900 11px/1 Orbitron,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7df3ff;font-style:normal}
 nav a{background:rgba(44,26,86,.6);border-color:rgba(176,128,255,.35)!important;color:#f2edff!important}
 iframe{background:#07040f}
+#lang{display:inline-flex;padding:3px;gap:2px;min-height:40px;align-items:center;border-radius:99px;border:1px solid rgba(176,128,255,.35);background:rgba(44,26,86,.6);cursor:pointer;font:700 13px/1 Inter,sans-serif}
+#lang span{padding:8px 11px;border-radius:99px;color:#cbbcf2}
+#lang span.on{background:linear-gradient(90deg,#7c3aed,#c026d3);color:#fff}
+#lang:focus-visible{outline:2px solid #e0701b;outline-offset:2px}
 </style>
 <link rel="stylesheet" href="theme.css">
 </head>
@@ -34,6 +38,7 @@ iframe{background:#07040f}
 <a href="#utama" id="t-utama">Utama</a>
 <a href="#susun" id="t-susun">Susun sendiri</a>
 <a href="#promosi" id="t-promosi">Promosi</a>
+<button type="button" id="lang" aria-label="Bahasa / Language"><span data-l="bm">BM</span><span data-l="en">EN</span></button>
 </nav>
 <iframe id="f-utama" src="home.html" title="Susun atur ruang"></iframe>
 <iframe id="f-susun" title="Pereka susun atur" hidden></iframe>
@@ -63,6 +68,14 @@ function show(){
 addEventListener('hashchange',show);
 show();
 }
+</script>
+<script src="i18n.js"></script>
+<script>
+{const b=document.getElementById('lang'),fr=[...document.querySelectorAll('iframe')];
+const paint=()=>{const l=faLang.get();b.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.dataset.l===l));b.title=l==='en'?'Tukar ke Bahasa Melayu':'Switch to English';};
+const send=f=>{try{f.contentWindow&&f.contentWindow.postMessage({faLang:faLang.get()},'*')}catch(e){}};
+b.onclick=()=>{faLang.set(faLang.get()==='en'?'bm':'en');paint();fr.forEach(send);};
+fr.forEach(f=>f.addEventListener('load',()=>send(f)));paint();}
 </script>
 </body>
 </html>
