@@ -114,7 +114,7 @@ const P={
 'Soket elektrik':'Power socket','Soket':'Socket','TV atas stand':'TV on stand','Anak panah lurus':'Straight arrow','Laluan anak panah (lukis)':'Arrow route (draw)',
 'Zon Moo-nvasion':'Moo-nvasion zone','Dewasa':'Adult','Kanak-kanak':'Child','Ke arena':'To arena','ke arena':'to arena','Ke GTT':'To GTT','ke GTT':'to GTT',
 'Ke Moo-nvasion':'To Moo-nvasion','ke meja':'to tables','Gambar disimpan:':'Image saved:','Laman Utama dikemas kini:':'Home page updated:',
-'Dibuka:':'Opened:','dalam pelan':'in plan','tambahan':'extra','Tidak berjaya':'Failed','Cuba lagi':'Try again','2 meja pengecas':'2 charging tables','Pengecas':'Charger','Staf':'Staff',
+'Dibuka:':'Opened:','Dewan':'Hall','Januari':'January','Februari':'February','Mac':'March','Mei':'May','Jun':'June','Julai':'July','Ogos':'August','Oktober':'October','Disember':'December','dalam pelan':'in plan','tambahan':'extra','Tidak berjaya':'Failed','Cuba lagi':'Try again','2 meja pengecas':'2 charging tables','Pengecas':'Charger','Staf':'Staff',
 'Laser Tag: Team Battle':'Laser Tag: Team Battle','Muka depan':'Cover','Pengenalan Freedome':'About Freedome',
 'Potensi pengalaman imersif':'The potential of immersive experiences','Spesifikasi teknikal':'Technical specification','Semua permainan':'All games',
 'Laser Tag: pilih pertempuran':'Laser Tag: pick a battle','Tower Outbreak: 4 tingkat':'Tower Outbreak: 4 floors','Moo-nvasion: cara main':'Moo-nvasion: how to play',
