@@ -62,3 +62,11 @@ header p{text-shadow:0 1px 6px #000,0 0 2px #000}
  body:not(.solo) .card h2{font-size:21px}
  body:not(.solo) .num{font-size:24px}
 }
+/* calm cards: colour only where it means something (sizes first) */
+.card .tag{background:rgba(168,85,247,.16)!important;color:#e9dcff;border:1px solid rgba(176,128,255,.45);box-shadow:none}
+.card .num{background:none;color:#fff;-webkit-text-fill-color:#fff}
+.card .num small{-webkit-text-fill-color:#d9d0f5;color:#d9d0f5;font-size:13.5px}
+.bar i{background:#a78bfa!important}
+.key{display:none!important}
+.card dt{color:#fff}
+.card dd{color:#e4ddf7}

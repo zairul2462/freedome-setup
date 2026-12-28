@@ -286,31 +286,31 @@ function scene(el,{W,D,Hm,floor,edge,items,top,under,dimX,dimY,fw=560}){
 }
 
 /* ===== Hall plan 15 x 15 ===== */
-{const kid=['#e9573f','#3bafda','#f6bb42','#8cc152','#d770ad'],T=.914,th=.75,O='#e0701b';
+{const kid=['#7b8494','#7b8494','#7b8494','#7b8494','#7b8494'],T=.914,th=.75,O='#e0701b';
  const tabs=[[2.1,12,'A',4],[4.5,12,'B',3],[6.9,12,'C',3]];
  scene('f-plan',{W:15,D:15,Hm:2.1,floor:'#f5f6f8',edge:'#2f3a4a',dimX:'15 m (49 ft)',dimY:'15 m (49 ft)',fw:1000,
-  under:()=>rect(.5,.5,10,6,'#d6e4f8','#1f6fd1',2)+rect(10.9,.5,3.9,5,'#e3e6eb','#5d6472',2,'6 4')+rect(.5,10,8,4,'#e8ddfa','#7b3fd6',2)+rect(2.5,7.1,6.8,2.4,'#fdebd8','#e0701b',1.5,'6 4')
+  under:()=>rect(.5,.5,10,6,'#e6e9ee','#3b4352',2)+rect(10.9,.5,3.9,5,'#e3e6eb','#5d6472',2,'6 4')+rect(.5,10,8,4,'#eceef1','#3b4352',2)+rect(2.5,7.1,6.8,2.4,'#f6f7f8','#e0701b',1.5,'6 4')
    +poly([[12,15,0],[14,15,0],[14,15.25,0],[12,15.25,0]],O,O,1)
    +arrow([13,16.3],[13,15.4],[13,14.8],[12.95,13.9],O,7)
    +arrow([12.6,13.2],[12.2,12.2],[10.5,11.9],[8.8,11.9],O,7)
    +arrow([13.2,12.9],[13.6,9.5],[11,7.6],[9.1,7.0],O,7),
-  items:()=>{const it=[...barrier(.5,.5,10,6,1.25,1,'#1f6fd1',[2,1])];
-   it.push(person(5.2,2.4,1.75,"#1f6fd1",true),person(6.3,3.7,1.75,"#1f6fd1",true),person(8.3,1.9,1.75,"#d0342c",true),person(9.2,3.3,1.75,"#d0342c",true));
-   it.push(person(9.9,7.3,1.75,'#2f3a4a',false),person(5.2,8.2,1.75,'#3bafda',false),person(6.2,8.5,1.2,'#f6bb42',false));
-   tabs.forEach(([cx,cy,n,k],ti)=>{it.push({d:cx+cy,svg:table(cx-T/2,cy-T/2,T,T,th,'#d8c4f5')});
+  items:()=>{const it=[...barrier(.5,.5,10,6,1.25,1,'#3b4352',[2,1])];
+   it.push(person(5.2,2.4,1.75,"#3b4352",true),person(6.3,3.7,1.75,"#3b4352",true),person(8.3,1.9,1.75,"#7b8494",true),person(9.2,3.3,1.75,"#7b8494",true));
+   it.push(person(9.9,7.3,1.75,'#2f3a4a',false),person(5.2,8.2,1.75,'#7b8494',false),person(6.2,8.5,1.2,'#7b8494',false));
+   tabs.forEach(([cx,cy,n,k],ti)=>{it.push({d:cx+cy,svg:table(cx-T/2,cy-T/2,T,T,th,'#e2e5ea')});
     [[cx,cy-.85],[cx-.85,cy],[cx+.85,cy],[cx,cy+.85]].slice(0,k).forEach(([x,y],i)=>it.push(person(x,y,1.2,kid[(i+ti)%5],true)));});
    it.push(person(4.5,13.55,1.75,'#2f3a4a',false));
    /* reception along y, beside the entrance path */
-   it.push({d:11.5+13.5,svg:table(11.2,12.6,.61,1.83,th,'#fbe3cc')+box(11.3,13.3,th,.03,.45,.3,O)},person(10.75,13.5,1.75,'#2f3a4a',false),person(13.7,14.3,1.75,'#3bafda',false));
+   it.push({d:11.5+13.5,svg:table(11.2,12.6,.61,1.83,th,'#e2e5ea')+box(11.3,13.3,th,.03,.45,.3,O)},person(10.75,13.5,1.75,'#2f3a4a',false),person(13.7,14.3,1.75,'#7b8494',false));
    /* staff zone: laptop table + 2 charging tables */
    it.push({d:11.5+2.4,svg:table(11.2,1.5,.61,1.83,th,'#e9edf2')+box(11.35,2.2,th,.26,.38,.02,'#3a404c')+box(11.33,2.2,th+.02,.02,.38,.25,'#2b3039')},person(12.2,2.4,1.75,'#2f3a4a',false));
    [.8,2.9].forEach(y=>{let o=table(14,y,.61,1.83,th,'#e9edf2');for(let k=0;k<6;k++)o+=box(14.2,y+.12+k*.28,th,.14,.2,.1,'#f4f5f7');it.push({d:14.3+y+.9,svg:o});});
    return it;},
-  top:()=>txt(...P(2.6,3,0),"Arena VR · 10 × 6 m (33 × 20 ft)",{size:19,w:800,c:"#1f6fd1"})
+  top:()=>txt(...P(2.6,3,0),"Arena VR · 10 × 6 m (33 × 20 ft)",{size:19,w:800,c:"#3b4352"})
    +txt(...P(12.85,5.1,0),'Zon staf',{size:17,w:800,c:'#5d6472'})
-   +txt(...P(4.5,14.75,0),"Moo-nvasion · 8 × 4 m (26 × 13 ft)",{size:19,w:800,c:"#7b3fd6",rot:30})
-   +txt(...P(5.9,9.35,0),'Ruang menunggu',{size:16,w:800,c:'#b4560f',rot:30})
-   +tabs.map(([cx,cy,n])=>txt(...P(cx,cy,th+.05),n,{size:20,w:800,c:'#7b3fd6'})).join('')
+   +txt(...P(4.5,14.75,0),"Moo-nvasion · 8 × 4 m (26 × 13 ft)",{size:19,w:800,c:"#3b4352",rot:30})
+   +txt(...P(5.9,9.35,0),'Ruang menunggu',{size:16,w:800,c:'#5d6472',rot:30})
+   +tabs.map(([cx,cy,n])=>txt(...P(cx,cy,th+.05),n,{size:20,w:800,c:'#3b4352'})).join('')
    +label(13,15.1,0,"Pintu masuk",60,34,O,18)
    +label(11.5,13.5,th,"Kaunter",-60,70,O,18)
    +label(11.5,2.4,th,"Laptop teknikal",70,-130,"#15181f",16)
@@ -322,28 +322,28 @@ function scene(el,{W,D,Hm,floor,edge,items,top,under,dimX,dimY,fw=560}){
 }
 
 /* ===== Hall plan B: GTT + Moo-nvasion, 12 x 13 ===== */
-{const kid=['#e9573f','#3bafda','#f6bb42','#8cc152','#d770ad'],T=.914,th=.75,O='#e0701b',G='#c88a00';
+{const kid=['#7b8494','#7b8494','#7b8494','#7b8494','#7b8494'],T=.914,th=.75,O='#e0701b',G='#3b4352';
  const tabs=[[2.1,10,'A',4],[4.5,10,'B',3],[6.9,10,'C',3]];
  scene('f-plan2',{W:12,D:13,Hm:2.1,floor:'#f5f6f8',edge:'#2f3a4a',dimX:'12 m (39 ft)',dimY:'13 m (43 ft)',fw:1000,
-  under:()=>rect(.5,.5,6,6,'#f4ead2',G,2)+rect(7.2,.5,4.3,3.3,'#e3e6eb','#5d6472',2,'6 4')+rect(.5,8,8,4,'#e8ddfa','#7b3fd6',2)+rect(7.2,4.3,3.4,2.2,'#fdebd8',O,1.5,'6 4')
+  under:()=>rect(.5,.5,6,6,'#f1f2f4',G,2)+rect(7.2,.5,4.3,3.3,'#e3e6eb','#5d6472',2,'6 4')+rect(.5,8,8,4,'#eceef1','#3b4352',2)+rect(7.2,4.3,3.4,2.2,'#f6f7f8',O,1.5,'6 4')
    +poly([[10,13,0],[12,13,0],[12,13.25,0],[10,13.25,0]],O,O,1)
    +arrow([10.6,14.3],[10.6,13.7],[10.6,13.2],[10.6,12.5],O,7)
    +arrow([10.4,12.1],[10.4,10.4],[10.1,9.5],[8.8,9.5],O,7)
    +arrow([11.3,12.1],[11.5,7.2],[11.2,5.75],[6.9,5.75],O,7),
   items:()=>{const it=[...barrier(.5,.5,6,6,1.5,.95,G,[1,3])];
-   it.push(person(3.5,3.5,1.75,G,true),person(8.4,5.1,1.75,'#3bafda',false),person(9.3,5.5,1.2,'#f6bb42',false));
-   tabs.forEach(([cx,cy,n,k],ti)=>{it.push({d:cx+cy,svg:table(cx-T/2,cy-T/2,T,T,th,'#d8c4f5')});
+   it.push(person(3.5,3.5,1.75,G,true),person(8.4,5.1,1.75,'#7b8494',false),person(9.3,5.5,1.2,'#7b8494',false));
+   tabs.forEach(([cx,cy,n,k],ti)=>{it.push({d:cx+cy,svg:table(cx-T/2,cy-T/2,T,T,th,'#e2e5ea')});
     [[cx,cy-.85],[cx-.85,cy],[cx+.85,cy],[cx,cy+.85]].slice(0,k).forEach(([x,y],i)=>it.push(person(x,y,1.2,kid[(i+ti)%5],true)));});
    it.push(person(4.5,11.6,1.75,'#2f3a4a',false));
-   it.push({d:9.5+11.5,svg:table(9.2,10.6,.61,1.83,th,'#fbe3cc')+box(9.3,11.3,th,.03,.45,.3,O)},person(8.85,11.5,1.75,'#2f3a4a',false));
+   it.push({d:9.5+11.5,svg:table(9.2,10.6,.61,1.83,th,'#e2e5ea')+box(9.3,11.3,th,.03,.45,.3,O)},person(8.85,11.5,1.75,'#2f3a4a',false));
    it.push({d:8.4+1.3,svg:table(7.5,1,1.83,.61,th,'#e9edf2')+box(8.2,1.1,th,.38,.26,.02,'#3a404c')+box(8.2,1.08,th+.02,.38,.02,.25,'#2b3039')},person(8.4,.7,1.75,'#2f3a4a',false));
    [1,2.3].forEach(y=>{let o=table(9.6,y,1.83,.61,th,'#e9edf2');for(let k=0;k<6;k++)o+=box(9.72+k*.28,y+.2,th,.2,.14,.1,'#f4f5f7');it.push({d:10.5+y+.3,svg:o});});
    return it;},
   top:()=>txt(...P(1.9,2.2,0),"GTT · 6 × 6 m (20 × 20 ft)",{size:19,w:800,c:G})
    +txt(...P(9.35,3.45,0),'Zon staf',{size:17,w:800,c:'#5d6472'})
-   +txt(...P(4.5,12.75,0),"Moo-nvasion · 8 × 4 m (26 × 13 ft)",{size:19,w:800,c:"#7b3fd6",rot:30})
-   +txt(...P(8.9,4.65,0),'Ruang menunggu',{size:15,w:800,c:'#b4560f',rot:30})
-   +tabs.map(([cx,cy,n])=>txt(...P(cx,cy,th+.05),n,{size:20,w:800,c:'#7b3fd6'})).join('')
+   +txt(...P(4.5,12.75,0),"Moo-nvasion · 8 × 4 m (26 × 13 ft)",{size:19,w:800,c:"#3b4352",rot:30})
+   +txt(...P(8.9,4.65,0),'Ruang menunggu',{size:15,w:800,c:'#5d6472',rot:30})
+   +tabs.map(([cx,cy,n])=>txt(...P(cx,cy,th+.05),n,{size:20,w:800,c:'#3b4352'})).join('')
    +label(11,13.1,0,"Pintu masuk",60,34,O,18)
    +label(9.5,11.5,th,"Kaunter",-60,70,O,18)
    +label(8.4,1.3,th,"Laptop teknikal",40,-120,"#15181f",16)
@@ -353,34 +353,34 @@ function scene(el,{W,D,Hm,floor,edge,items,top,under,dimX,dimY,fw=560}){
    +hmark(3.5,3.5,1.75,'1.75 m (5.7 ft)')});
 }
 
-scene('f-gtt',{W:6,D:6,Hm:2.1,floor:'#f4ead2',edge:'#c88a00',dimX:'6 m (20 ft)',dimY:'6 m (20 ft)',
- items:()=>[...barrier(0,0,6,6,1.5,.95,'#c88a00',[2,1]),person(3,3,1.75,'#c88a00',true),person(4.1,6.55,1.75,'#2f3a4a',false)],
+scene('f-gtt',{W:6,D:6,Hm:2.1,floor:'#f1f2f4',edge:'#3b4352',dimX:'6 m (20 ft)',dimY:'6 m (20 ft)',
+ items:()=>[...barrier(0,0,6,6,1.5,.95,'#3b4352',[2,1]),person(3,3,1.75,'#3b4352',true),person(4.1,6.55,1.75,'#2f3a4a',false)],
  top:()=>hmark(3,3,1.75,'1.75 m (5.7 ft)')+label(3,3,1.9,'Pemain',-45,-30)+label(4.1,6.55,1.5,'Staf',50,20)+label(3.75,6,.9,'Masuk',-90,-8)});
 
-scene('f-arena',{W:10,D:6,Hm:2.1,floor:'#e3ebf6',edge:'#1f6fd1',dimX:'10 m (33 ft)',dimY:'6 m (20 ft)',
- items:()=>[...barrier(0,0,10,6,1.5,1,'#1f6fd1',[1,2]),person(2.8,2.2,1.75,'#1f6fd1',true),person(3.8,3.6,1.75,'#1f6fd1',true),person(6.6,2.4,1.75,'#d0342c',true),person(7.4,3.9,1.75,'#d0342c',true),person(10.7,3.75,1.75,'#2f3a4a',false)],
+scene('f-arena',{W:10,D:6,Hm:2.1,floor:'#f1f2f4',edge:'#3b4352',dimX:'10 m (33 ft)',dimY:'6 m (20 ft)',
+ items:()=>[...barrier(0,0,10,6,1.5,1,'#3b4352',[1,2]),person(2.8,2.2,1.75,'#3b4352',true),person(3.8,3.6,1.75,'#3b4352',true),person(6.6,2.4,1.75,'#7b8494',true),person(7.4,3.9,1.75,'#7b8494',true),person(10.7,3.75,1.75,'#2f3a4a',false)],
  top:()=>hmark(3.8,3.6,1.75,'1.75 m (5.7 ft)')+label(7.4,3.9,1.8,'Pemain',40,40)+label(10,3.75,.95,'Masuk',50,-36)+label(0,3,1,'Penghadang',-20,-50)});
 
-{const T=.914,th=.75,tabs=[[1.6,2,'A',4],[4,2,'B',3],[6.4,2,'C',2]],kid=['#e9573f','#3bafda','#f6bb42','#8cc152','#d770ad'];
- scene('f-moo',{W:8,D:4,Hm:2.1,floor:'#efe7fb',edge:'#7b3fd6',dimX:'8 m (26 ft)',dimY:'4 m (13 ft)',
-  items:()=>{const it=[];tabs.forEach(([cx,cy,n,k],ti)=>{it.push({d:cx+cy,svg:table(cx-T/2,cy-T/2,T,T,th,'#d8c4f5')});
+{const T=.914,th=.75,tabs=[[1.6,2,'A',4],[4,2,'B',3],[6.4,2,'C',2]],kid=['#7b8494','#7b8494','#7b8494','#7b8494','#7b8494'];
+ scene('f-moo',{W:8,D:4,Hm:2.1,floor:'#f1f2f4',edge:'#3b4352',dimX:'8 m (26 ft)',dimY:'4 m (13 ft)',
+  items:()=>{const it=[];tabs.forEach(([cx,cy,n,k],ti)=>{it.push({d:cx+cy,svg:table(cx-T/2,cy-T/2,T,T,th,'#e2e5ea')});
    [[cx,cy-.85],[cx-.85,cy],[cx+.85,cy],[cx,cy+.85]].slice(0,k).forEach(([x,y],i)=>it.push(person(x,y,1.2,kid[(i+ti)%5],true)));});
    it.push(person(3,3.7,1.75,'#2f3a4a',false));return it;},
-  top:()=>tabs.map(([cx,cy,n])=>txt(...P(cx,cy,th+.05),n,{size:22,w:800,c:'#7b3fd6'})).join('')+hmark(3,3.7,1.75,'1.75 m (5.7 ft)')+hmark(1.6,2.85,1.2,'1.2 m (3.9 ft)',1)+label(6.4+T/2,2+T/2,th,'3 × 3 ft (0.91 m)',40,46)+label(3,3.7,1.5,'Staf',40,54)});
+  top:()=>tabs.map(([cx,cy,n])=>txt(...P(cx,cy,th+.05),n,{size:22,w:800,c:'#3b4352'})).join('')+hmark(3,3.7,1.75,'1.75 m (5.7 ft)')+hmark(1.6,2.85,1.2,'1.2 m (3.9 ft)',1)+label(6.4+T/2,2+T/2,th,'3 × 3 ft (0.91 m)',40,46)+label(3,3.7,1.5,'Staf',40,54)});
 }
 
 {const TW=1.83,TD=.61,th=.75,y0=1,xs=[.4,2.68,4.96,7.24],nm=['Kaunter','Laptop','Pengecas','Pengecas'];
  scene('f-support',{W:9.4,D:3,Hm:2.1,floor:'#eef0f3',edge:'#2f3a4a',dimX:'9.4 m (31 ft)',dimY:'3 m (10 ft)',
   items:()=>{const it=[];xs.forEach((x,i)=>{let o=table(x,y0,TW,TD,th,'#e9edf2');
-    if(i===0)o+=box(x+.7,y0+.25,th,.45,.03,.3,'#c88a00');
+    if(i===0)o+=box(x+.7,y0+.25,th,.45,.03,.3,'#3b4352');
     if(i===1)o+=box(x+.6,y0+.2,th,.38,.26,.02,'#3a404c')+box(x+.6,y0+.18,th+.02,.38,.02,.25,'#2b3039');
     if(i>1)for(let k=0;k<6;k++)o+=box(x+.12+k*.28,y0+.2,th,.2,.14,.1,'#f4f5f7');
     it.push({d:x+TW/2+y0+TD/2,svg:o});});
-   it.push(person(1.3,.55,1.75,'#2f3a4a',false),person(3.6,.55,1.75,'#2f3a4a',false),person(1.3,2.4,1.75,'#3bafda',false));return it;},
+   it.push(person(1.3,.55,1.75,'#2f3a4a',false),person(3.6,.55,1.75,'#2f3a4a',false),person(1.3,2.4,1.75,'#7b8494',false));return it;},
   top:()=>xs.map((x,i)=>label(x+TW/2,y0+TD,th,nm[i],[-40,-14,10,26][i],[70,64,58,52][i])).join('')+hmark(3.6,.55,1.75,'1.75 m (5.7 ft)')});
 }
 
-const B=[['Arena',60,'#1f6fd1'],['GTT',36,'#c88a00'],['Moo-nvasion',32,'#7b3fd6'],['Sokongan',28,'#2f3a4a']];
+const B=[['Arena',60,'#3b4352'],['GTT',36,'#3b4352'],['Moo-nvasion',32,'#3b4352'],['Sokongan',28,'#2f3a4a']];
 document.getElementById('bars').innerHTML=B.map(([n,v,c])=>`<div class="bar"><span>${n}</span><i style="width:${v/60*100}%;background:${c}"></i><b>${v} m²</b></div>`).join('');
 
 /* ===== published plan from the editor (Supabase, read-only here) ===== */
