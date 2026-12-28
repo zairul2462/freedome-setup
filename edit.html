@@ -161,7 +161,7 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;color:
 const $=i=>document.getElementById(i);
 const CATS=[['game','Permainan'],['table','Meja'],['queue','Giliran'],['screen','Pintu, TV & tanda'],['other','Lain-lain']];
 const T={
- arena:{c:'game',n:'Arena VR',w:10,d:5,col:'#1f6fd1',k:'zone',vr:1},
+ arena:{c:'game',n:'Arena VR',w:10,d:6,col:'#1f6fd1',k:'zone',vr:1},
  arenafull:{c:'game',n:'Arena VR penuh',w:15,d:15,col:'#1f6fd1',k:'zone',vr:1},
  gtt:{c:'game',n:'GTT',w:6,d:6,col:'#c88a00',k:'zone',vr:1},
  moozone:{c:'game',n:'Zon Moo-nvasion',w:8,d:4,col:'#7b3fd6',k:'zone'},
@@ -206,10 +206,10 @@ function presetB(){
  return{hall:{w:12,d:13},grid:1,items:L.map(([t,x,y,r,o={}])=>fixRoute({id:nid(),type:t,x,y,rot:r,w:o.w??T[t].w,d:o.d??T[t].d,n:o.n??T[t].n,...(o.pts?{pts:o.pts}:{})}))};
 }
 function preset(){
- const L=[['arena',5.5,3,0],['zone',12.85,3,0,{n:'Zon staf',w:3.9,d:5}],["laptop",11.6,3.4,90],['charge',14.3,1.72,90],['charge',14.3,3.82,90],['door',8.6,5.5,0,{n:'Pintu arena',w:1.5}],
-  ['qzone',5.9,7.75,0,{w:6.8,d:2.9}],['queue',10.2,8.3,90,{w:2.6}],["tv",1.4,7.8,90],
+ const L=[['arena',5.5,3.5,0],['zone',12.85,3,0,{n:'Zon staf',w:3.9,d:5}],["laptop",11.6,3.4,90],['charge',14.3,1.72,90],['charge',14.3,3.82,90],['door',8.6,6.5,0,{n:'Pintu arena',w:1.5}],
+  ['qzone',5.9,8.3,0,{w:6.8,d:2.4}],['queue',10.2,8.6,90,{w:2.6}],["tv",1.4,7.8,90],
   ['moozone',4.5,12,0],['mootable',2.1,12,0],['mootable',4.5,12,0],['mootable',6.9,12,0],
-  ['counter',11.5,13.5,90],['door',13,15,0],['route',0,0,0,{n:'Ke Moo-nvasion',pts:[[12.5,14.8],[12.5,12.2],[9,12.2]]}],['route',0,0,0,{n:'Ke arena',pts:[[13.5,14.8],[13.5,6.4],[8.6,6.4],[8.6,5.8]]}],['adult',13.8,14.2,0],["socket",11.9,5,0]];
+  ['counter',11.5,13.5,90],['door',13,15,0],['route',0,0,0,{n:'Ke Moo-nvasion',pts:[[12.5,14.8],[12.5,12.2],[9,12.2]]}],['route',0,0,0,{n:'Ke arena',pts:[[13.5,14.8],[13.5,7],[9.5,7]]}],['adult',13.8,14.2,0],["socket",11.9,5,0]];
  return{hall:{w:15,d:15},items:L.map(([t,x,y,r,o={}])=>fixRoute({id:nid(),type:t,x,y,rot:r,w:o.w??T[t].w,d:o.d??T[t].d,n:o.n??T[t].n,...(o.pts?{pts:o.pts}:{})}))};
 }
 let st,sel=null,selS=new Set(),view='top',cat='game',snap=.25,hist=[],fut=[];
