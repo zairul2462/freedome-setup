@@ -122,6 +122,7 @@ const RE=new RegExp('(?<![\\w-])('+keys.join('|')+')(?![\\w-])','g');
 const tr=s=>{const t=s.trim();if(!t)return s;const e=D[t]!=null?D[t]:t.replace(RE,m=>P[m]);return e===t?s:s.slice(0,s.indexOf(t[0]))+e+s.slice(s.lastIndexOf(t[t.length-1])+1);};
 let lang=(()=>{try{return localStorage.getItem('fa-lang')||'bm'}catch(e){return 'bm'}})();
 const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='bm')lang=q;
+try{if(window.parent!==window&&window.parent.faLang)lang=window.parent.faLang.get();}catch(e){}
 const orig=new WeakMap(),shown=new WeakMap(),ATTR=['placeholder','title','aria-label','alt'];
 let busy=false;
 function node(n){
