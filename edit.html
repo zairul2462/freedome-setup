@@ -70,8 +70,8 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;color:
 <div class="box">
 <h2>1. Saiz dewan</h2>
 <div class="row">
-<label>Lebar (m)<input id="hw" type="number" min="3" max="100" step="0.5"></label>
-<label>Panjang (m)<input id="hd" type="number" min="3" max="100" step="0.5"></label>
+<label><span>Lebar (<span class="u">m</span>)</span><input id="hw" type="number" step="0.5"></label>
+<label><span>Panjang (<span class="u">m</span>)</span><input id="hd" type="number" step="0.5"></label>
 </div>
 <p class="muted" id="harea" style="margin:8px 0 0"></p>
 </div>
@@ -90,8 +90,8 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;color:
 <div id="sfields">
 <label>Nama<input id="sn" type="text"></label>
 <div class="row" style="margin-top:8px">
-<label>Lebar (m)<input id="sw" type="number" min="0.1" step="0.1"></label>
-<label>Panjang (m)<input id="sd" type="number" min="0.1" step="0.1"></label>
+<label><span>Lebar (<span class="u">m</span>)</span><input id="sw" type="number" min="0.1" step="0.1"></label>
+<label><span>Panjang (<span class="u">m</span>)</span><input id="sd" type="number" min="0.1" step="0.1"></label>
 <label>Putar (°)<input id="sr" type="number" step="15"></label>
 </div>
 </div>
@@ -120,6 +120,7 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;color:
 <div class="bar">
 <button id="vtop" class="on">Pandangan atas</button>
 <button id="viso">3D</button>
+<label style="flex:0 0 auto;flex-direction:row;align-items:center;gap:6px">Unit<select id="unit" style="width:auto"><option value="m">m (~ft)</option><option value="ft">ft (~m)</option></select></label>
 <label style="flex:0 0 auto;flex-direction:row;align-items:center;gap:6px">Snap<select id="snap" style="width:auto"><option value="0.1">0.1 m</option><option value="0.25">0.25 m</option><option value="0.5">0.5 m</option><option value="1">1 m</option></select></label>
 <label style="flex:0 0 auto;flex-direction:row;align-items:center;gap:6px">Petak<select id="grid" style="width:auto"><option value="1">1 m</option><option value="0.5">0.5 m</option></select></label>
 <span class="sp"></span>
@@ -186,6 +187,14 @@ const T={
 };
 const PHYS=['table','chair','pole','queue','tv'];
 const fm=v=>(Math.round(v*100)/100).toString();
+const FT=3.28084;let unit=(()=>{try{return localStorage.getItem('fa-unit')==='ft'?'ft':'m'}catch(e){return'm'}})();
+const r1=v=>(Math.round(v*10)/10).toString(),apx=v=>v>=10?Math.round(v).toString():r1(v),nm=v=>v<1?fm(v):r1(v);
+const L=v=>unit==='m'?`${fm(v)} m (~${apx(v*FT)} ft)`:`${r1(v*FT)} ft (~${nm(v)} m)`;
+const LL=(w,d)=>unit==='m'?`${fm(w)} × ${fm(d)} m (~${apx(w*FT)} × ${apx(d*FT)} ft)`:`${r1(w*FT)} × ${r1(d*FT)} ft (~${nm(w)} × ${nm(d)} m)`;
+const AR=v=>unit==='m'?`${fm(v)} m² (~${Math.round(v*FT*FT)} ft²)`:`${Math.round(v*FT*FT)} ft² (~${r1(v)} m²)`;
+const LLp=(w,d)=>unit==='m'?[`${fm(w)} × ${fm(d)} m`,`(~${apx(w*FT)} × ${apx(d*FT)} ft)`]:[`${r1(w*FT)} × ${r1(d*FT)} ft`,`(~${nm(w)} × ${nm(d)} m)`];
+const tk=i=>i===0?'0':unit==='m'?i+' m':apx(i*FT)+' ft';
+const toU=v=>unit==='m'?fm(v):r1(v*FT),fromU=v=>unit==='m'?v:v/FT;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let uid=1;const nid=()=>'i'+(uid++)+Math.random().toString(36).slice(2,6);
 
@@ -248,7 +257,7 @@ function itemTop(it,bad){
   o+=`<rect x="${-hw}" y="${-hd}" width="${w}" height="${d}" fill="${c}" fill-opacity=".14" stroke="${c}" stroke-width=".07" ${t.vr?'':'stroke-dasharray=".35 .2"'}/>`;
   if(t.vr){const step=1.25;[[[-hw,-hd],[hw,-hd]],[[hw,-hd],[hw,hd]],[[hw,hd],[-hw,hd]],[[-hw,hd],[-hw,-hd]]].forEach(([a,b])=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/step));for(let i=0;i<n;i++){const x=a[0]+(b[0]-a[0])*i/n,y=a[1]+(b[1]-a[1])*i/n;o+=`<rect x="${fm(x-.07)}" y="${fm(y-.07)}" width=".14" height=".14" fill="#2a2f38"/>`}})}
   const fs=Math.min(.5,Math.max(.26,Math.min(w,d)*.12));
-  o+=tx(-hw+.25,-hd+.3+fs,fs,c,it.n,800,'start')+tx(-hw+.25,-hd+.45+fs*2,fs*.75,c,`${fm(w)} × ${fm(d)} m`,600,'start');break;}
+  o+=tx(-hw+.25,-hd+.3+fs,fs,c,it.n,800,'start')+tx(-hw+.25,-hd+.45+fs*2,fs*.75,c,LLp(w,d)[0],600,'start')+tx(-hw+.25,-hd+.5+fs*2.8,fs*.62,c,LLp(w,d)[1],600,'start');break;}
  case'table':{
   o+=`<rect x="${-hw}" y="${-hd}" width="${w}" height="${d}" rx=".04" fill="${c}" stroke="#5b4636" stroke-width=".04"/>`;
   if(t.dev==='laptop')o+=`<rect x="-.2" y="${fm(-hd+.1)}" width=".4" height=".28" fill="#2b3039"/>`;
@@ -283,9 +292,9 @@ function renderTop(chk){
  const gs=st.grid||1,maj=v=>Math.abs(v/5-Math.round(v/5))<1e-6,one=v=>Math.abs(v-Math.round(v))<1e-6,gl=v=>maj(v)?["#0000003a",.035]:one(v)?["#00000020",.022]:["#00000012",.014];
  for(let i=gs;i<W-1e-6;i+=gs){const[c,w]=gl(i);g+=`<line x1="${fm(i)}" y1="0" x2="${fm(i)}" y2="${D}" stroke="${c}" stroke-width="${w}"/>`;}
  for(let j=gs;j<D-1e-6;j+=gs){const[c,w]=gl(j);g+=`<line x1="0" y1="${fm(j)}" x2="${W}" y2="${fm(j)}" stroke="${c}" stroke-width="${w}"/>`;}
- g+=`<text x="${W/2}" y="-.45" font-size=".5" font-weight="800" text-anchor="middle" font-family="Inter,sans-serif" fill="#15181f">${fm(W)} m</text><text x="-.45" y="${D/2}" font-size=".5" font-weight="800" text-anchor="middle" font-family="Inter,sans-serif" fill="#15181f" transform="rotate(-90 -.45 ${D/2})">${fm(D)} m</text>`;
- for(let i=0;i<=W;i+=5)g+=`<text x="${i}" y="${D+.6}" font-size=".32" text-anchor="middle" fill="#5d6472" font-family="Inter,sans-serif">${i}</text>`;
- for(let j=0;j<=D;j+=5)g+=`<text x="${W+.25}" y="${j+.11}" font-size=".32" fill="#5d6472" font-family="Inter,sans-serif">${j}</text>`;
+ g+=`<text x="${W/2}" y="-.45" font-size=".5" font-weight="800" text-anchor="middle" font-family="Inter,sans-serif" fill="#15181f">${L(W)}</text><text x="-.45" y="${D/2}" font-size=".5" font-weight="800" text-anchor="middle" font-family="Inter,sans-serif" fill="#15181f" transform="rotate(-90 -.45 ${D/2})">${L(D)}</text>`;
+ for(let i=0;i<=W;i+=5)g+=`<text x="${i}" y="${D+.6}" font-size=".32" text-anchor="middle" fill="#5d6472" font-family="Inter,sans-serif">${tk(i)}</text>`;
+ for(let j=0;j<=D;j+=5)g+=`<text x="${W+.25}" y="${j+.11}" font-size=".32" fill="#5d6472" font-family="Inter,sans-serif">${tk(j)}</text>`;
  const ord=[...st.items].sort((a,b)=>(T[a.type].k==='zone'?0:1)-(T[b.type].k==='zone'?0:1));
  g+=ord.map(it=>itemTop(it,chk.bad.has(it.id))).join('');
  for(const it of selItems())g+=selTop(it,selS.size===1);
@@ -341,24 +350,24 @@ function renderIso(){
  }
  g+=flat.join('')+objs.sort((a,b)=>a.d-b.d).map(o=>o.s).join('')+labels.join('');
  const a=P(0,D+.8,0),b=P(W,D+.8,0),c2=P(W+.8,0,0),d2=P(W+.8,D,0);
- g+=ttx([(a[0]+b[0])/2-14,(a[1]+b[1])/2+18],fm(W)+' m',{size:17})+ttx([(c2[0]+d2[0])/2+14,(c2[1]+d2[1])/2+18],fm(D)+' m',{size:17});
+ g+=ttx([(a[0]+b[0])/2-14,(a[1]+b[1])/2+18],L(W),{size:17})+ttx([(c2[0]+d2[0])/2+14,(c2[1]+d2[1])/2+18],L(D),{size:17});
  const svg=$('iso');svg.setAttribute('viewBox',`0 0 ${FW} ${(H+30).toFixed(0)}`);svg.innerHTML=g;
 }
 
 /* ===== side panels ===== */
 function renderSide(chk){
- $('hw').value=st.hall.w;$('hd').value=st.hall.d;$('harea').textContent=`Keluasan: ${fm(st.hall.w*st.hall.d)} m² · 1 petak = ${fm(st.grid||1)} m`;$("grid").value=String(st.grid||1);
+ for(const[i,k]of[['hw','w'],['hd','d']])if(document.activeElement!==$(i))$(i).value=toU(st.hall[k]);$('harea').textContent=`Keluasan: ${AR(st.hall.w*st.hall.d)} · 1 petak = ${L(st.grid||1)}`;$('unit').value=unit;document.querySelectorAll('.u').forEach(e=>e.textContent=unit);for(const o of[...$('snap').options,...$('grid').options])o.textContent=L(+o.value);$("grid").value=String(st.grid||1);
  $('tabs').innerHTML=CATS.map(([k,n])=>`<button data-cat="${k}" class="${k===cat?'on':''}">${n}</button>`).join('');
- $('items').innerHTML=Object.entries(T).filter(([,t])=>t.c===cat).map(([k,t])=>`<button data-add="${k}"><span><span class="sw" style="background:${t.col}"></span>${t.n}</span><small>${fm(t.w)} × ${fm(t.d)} m</small></button>`).join('');
+ $('items').innerHTML=Object.entries(T).filter(([,t])=>t.c===cat).map(([k,t])=>`<button data-add="${k}"><span><span class="sw" style="background:${t.col}"></span>${t.n}</span><small>${LL(t.w,t.d)}</small></button>`).join('');
  const s=cur(),n=selS.size;$('selnone').hidden=n>0;$('selform').hidden=n===0;$('sfields').hidden=n!==1;$('sw').closest('.row').hidden=!!(s&&s.pts);for(const b of['rl','rr','r90'])$(b).hidden=selItems().length>0&&selItems().every(i=>i.pts);$('selcount').textContent=n>1?`${n} barang dipilih: putar, salin atau padam semua sekali. Seret untuk alih bersama.`:'';
- if(s){for(const[i,v]of[['sn',s.n],['sw',fm(s.w)],['sd',fm(s.d)],['sr',fm(s.rot)]])if(document.activeElement!==$(i))$(i).value=v;}
+ if(s){for(const[i,v]of[['sn',s.n],['sw',toU(s.w)],['sd',toU(s.d)],['sr',fm(s.rot)]])if(document.activeElement!==$(i))$(i).value=v;}
  $('check').innerHTML=chk.msgs.length?`<ul class="warn">${chk.msgs.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:'<div class="ok">Tiada masalah: semua barang dalam dewan dan tidak bertindih.</div>';
  const cnt=k=>st.items.filter(i=>i.type===k).length;
  const vr=st.items.filter(i=>T[i.type].vr).reduce((a,i)=>a+i.w*i.d,0);
  const poles=cnt('pole')+st.items.filter(i=>i.type==='queue').reduce((a,i)=>a+Math.max(1,Math.ceil(i.w/1.5))+1,0);
  const belt=st.items.filter(i=>i.type==='queue').reduce((a,i)=>a+i.w,0);
  const t6=['counter','laptop','charge','table6'].reduce((a,k)=>a+cnt(k),0),t3=cnt('table3')+cnt('mootable');
- const rows=[['Keluasan VR',fm(vr)+' m²'],['Meja 6 kaki',t6],['Meja 3 kaki',t3],['Tiang giliran',poles],['Tali giliran',fm(belt)+' m'],['TV',cnt('tv')],['Kerusi',cnt('chair')],['Soket',cnt('socket')],['Jumlah barang',st.items.length]];
+ const rows=[['Keluasan VR',AR(vr)],['Meja 6 kaki',t6],['Meja 3 kaki',t3],['Tiang giliran',poles],['Tali giliran',L(belt)],['TV',cnt('tv')],['Kerusi',cnt('chair')],['Soket',cnt('socket')],['Jumlah barang',st.items.length]];
  $('stats').innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
  $('undo').disabled=!hist.length;$('redo').disabled=!fut.length;
 }
@@ -428,8 +437,8 @@ function del(){if(!selS.size)return;push();st.items=st.items.filter(i=>!selS.has
 $('dup').onclick=dup;$('del').onclick=del;
 $('sn').addEventListener('input',e=>{const it=cur();if(!it)return;it.n=e.target.value||T[it.type].n;render();});
 $('sn').addEventListener('focus',push);
-for(const[id,key]of[['sw','w'],['sd','d'],['sr','rot']]){$(id).addEventListener('focus',push);$(id).addEventListener('input',e=>{const it=cur(),v=parseFloat(e.target.value);if(!it||!isFinite(v))return;it[key]=key==='rot'?v:Math.max(.1,v);render();});}
-for(const[id,key]of[['hw','w'],['hd','d']]){$(id).addEventListener('focus',push);$(id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(isFinite(v)&&v>=3&&v<=100){st.hall[key]=v;render();}});}
+for(const[id,key]of[['sw','w'],['sd','d'],['sr','rot']]){$(id).addEventListener('focus',push);$(id).addEventListener('input',e=>{const it=cur(),v=parseFloat(e.target.value);if(!it||!isFinite(v))return;it[key]=key==='rot'?v:Math.max(.1,fromU(v));render();});}
+for(const[id,key]of[['hw','w'],['hd','d']]){$(id).addEventListener('focus',push);$(id).addEventListener('input',e=>{const v=fromU(parseFloat(e.target.value));if(isFinite(v)&&v>=3&&v<=100){st.hall[key]=Math.round(v*100)/100;render();}});}
 $("grid").onchange=e=>{st.grid=parseFloat(e.target.value);render();};
 $('snap').value=String(snap);$('snap').onchange=e=>{snap=parseFloat(e.target.value);};
 function undo(){if(!hist.length)return;fut.push(JSON.stringify(st));st=JSON.parse(hist.pop());cleanSel();render();}
@@ -467,8 +476,8 @@ async function exportImg(){
   const svg=$(view==='top'?'top':'iso'),vb=svg.viewBox.baseVal,inner=svg.innerHTML;
   selS=keep[0];sel=keep[1];render();
   const W=2400,H=Math.round(W*vb.height/vb.width),head=120;
-  const title=`Freedome Arena · Pelan ${fm(st.hall.w)} × ${fm(st.hall.d)} m`;
-  const sub=`${view==='top'?'Pandangan atas':'Pandangan 3D'} · 1 petak = ${fm(st.grid||1)} m · ${new Date().toLocaleDateString('ms-MY')}`;
+  const title=`Freedome Arena · Pelan ${LL(st.hall.w,st.hall.d)}`;
+  const sub=`${view==='top'?'Pandangan atas':'Pandangan 3D'} · 1 petak = ${L(st.grid||1)} · ${new Date().toLocaleDateString('ms-MY')}`;
   const doc=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H+head}" viewBox="0 0 ${W} ${H+head}"><rect width="100%" height="100%" fill="#ffffff"/><text x="48" y="64" font-family="Inter,Arial,sans-serif" font-size="44" font-weight="800" fill="#15181f">${esc(title)}</text><text x="48" y="104" font-family="Inter,Arial,sans-serif" font-size="26" fill="#5d6472">${esc(sub)}</text><svg x="0" y="${head}" width="${W}" height="${H}" viewBox="${vb.x} ${vb.y} ${vb.width} ${vb.height}">${inner}</svg></svg>`;
   const url=URL.createObjectURL(new Blob([doc],{type:'image/svg+xml'})),img=new Image();
   await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url;});
@@ -485,6 +494,7 @@ async function exportImg(){
 let lastImg=null,flashT=0;
 function flash(t){const f=$('flash');f.textContent=t;f.hidden=false;clearTimeout(flashT);flashT=setTimeout(()=>f.hidden=true,3500);}
 $('exp').onclick=exportImg;
+$('unit').onchange=e=>{unit=e.target.value==='ft'?'ft':'m';try{localStorage.setItem('fa-unit',unit)}catch(_){}render();};
 $('drawdone').onclick=()=>finishDraw();
 $('imgclose').onclick=()=>$('imgmodal').classList.remove('open');
 /* plan code */
