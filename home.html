@@ -50,7 +50,16 @@ body.solo header,body.solo .card:not(.on){display:none}
 body.solo .cards{grid-template-columns:minmax(0,560px);justify-content:center;padding-top:16px}
 body.solo .card.plan.on{grid-column:auto}
 body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
-#pub{grid-column:1/-1!important}
+#pub{grid-column:1/-1!important;position:relative;border:2px solid transparent!important;background:linear-gradient(rgba(24,12,48,.94),rgba(24,12,48,.94)) padding-box,linear-gradient(110deg,#facc15,#f472b6,#a855f7,#22d3ee) border-box!important;animation:pubglow 3s ease-in-out infinite}
+@keyframes pubglow{0%,100%{box-shadow:0 0 18px rgba(244,114,182,.35)}50%{box-shadow:0 0 34px rgba(250,204,21,.55)}}
+#pub .tag.live{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(90deg,#db2777,#f59e0b)!important;color:#fff}
+#pub .tag.live i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.8);animation:pubdot 1.6s infinite}
+@keyframes pubdot{70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+#pub .ribbon{position:absolute;top:-12px;right:22px;font:900 12px/1 Orbitron,Inter,sans-serif;letter-spacing:.12em;padding:7px 14px;border-radius:99px;background:#facc15;color:#1a1033;box-shadow:0 0 16px rgba(250,204,21,.7)}
+#pub .pubnote{margin:2px 0 10px;font-size:13px;color:#e9ddff;opacity:.85}
+#pub.old{animation:none;background:linear-gradient(rgba(24,12,48,.94),rgba(24,12,48,.94)) padding-box,linear-gradient(110deg,#6b6290,#6b6290) border-box!important}
+#pub.old .ribbon{display:none}#pub.old .tag.live{background:#6b6290!important}#pub.old .tag.live i{animation:none;opacity:.5}
+@media (prefers-reduced-motion:reduce){#pub,#pub .tag.live i{animation:none}}
 #pub .pgrid{grid-template-columns:minmax(0,250px) minmax(0,1fr)!important;align-items:start}
 #pub .side{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;font-size:13px}#pub .side dl{row-gap:2px}
 #pub .fig img{display:block;width:100%;height:auto;max-height:250px;object-fit:contain;border-radius:6px}
@@ -93,7 +102,8 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 <main class="wrap cards">
 
 <article class="card plan" id="pub" hidden>
-<div class="top"><div><span class="tag" style="background:#c026d3">Pelan acara terkini</span><h2 id="pubjob"></h2></div><div class="num" id="pubdate"></div></div>
+<span class="ribbon">BARU</span>
+<div class="top"><div><span class="tag live"><i></i><span id="pubtagt">Pelan acara terkini</span></span><h2 id="pubjob"></h2><p class="pubnote" id="pubnote">Pelan sebenar untuk projek terbaru, disediakan oleh admin. Kad di bawah ialah saiz standard.</p></div><div class="num" id="pubdate"></div></div>
 <div class="pubbar"><button type="button" data-v="top" class="on" aria-pressed="true">Pandangan atas</button><button type="button" data-v="iso" aria-pressed="false">3D</button><select id="pubpick" aria-label="Pilih job lain"></select><span class="sp"></span><button type="button" id="pubdl">Muat turun gambar</button></div>
 <div class="pgrid">
 <div class="fig"><img id="pubimg" alt="Pelan acara"></div>
@@ -103,8 +113,7 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 </div>
 </div>
 </article>
-
-
+<h2 class="sechead" id="stdhead" hidden>Saiz standard setiap permainan</h2>
 <article class="card" id="total">
 <div class="top"><div><span class="tag" style="background:#5d6472">Ringkasan</span><h2>Ruang setiap permainan</h2></div><div class="num">≈ 156 m²<small>jika semua dipasang</small></div></div>
 <div id="bars"></div>
@@ -418,7 +427,7 @@ document.getElementById('bars').innerHTML=B.map(([n,v,c])=>`<div class="bar"><sp
 
 /* ===== published plan from the editor (Supabase, read-only here) ===== */
 {const DB={url:'https://bkjsprihnjauwkwvikao.supabase.co',key:'sb_publishable_OteYDXojTIvCY7cC8TTX1g_jb6EdWqZ'},H={apikey:DB.key,Authorization:'Bearer '+DB.key};
- const $=id=>document.getElementById(id);let cur=null,pv='top';
+ const $=id=>document.getElementById(id);let cur=null,pv='top',latest=null;
  const fmtD=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
  const dlRows=(el,rows)=>{el.replaceChildren(...rows.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d];}));};
  const svgUrl=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
@@ -430,8 +439,8 @@ document.getElementById('bars').innerHTML=B.map(([n,v,c])=>`<div class="bar"><sp
  async function loadOne(id){const r=await fetch(DB.url+'/rest/v1/fa_published?select=id,job,job_date,layout&id=eq.'+encodeURIComponent(id),{headers:H});const a=await r.json();if(a[0]){cur=a[0];show();}}
  (async()=>{try{const r=await fetch(DB.url+'/rest/v1/fa_published?select=id,job,job_date&order=created_at.desc&limit=30',{headers:H});if(!r.ok)return;const list=await r.json();if(!list.length)return;
   $('pubpick').replaceChildren(...list.map(j=>{const o=document.createElement('option');o.value=j.id;o.textContent=j.job+' · '+fmtD(j.job_date);return o;}));$('pubpick').hidden=list.length<2;
-  await loadOne(list[0].id);$('pub').hidden=false;}catch(e){}})();
- $('pubpick').onchange=e=>loadOne(e.target.value);
+  await loadOne(list[0].id);$('pub').hidden=false;$('stdhead').hidden=false;latest=list[0].id;}catch(e){}})();
+ $('pubpick').onchange=e=>{const old=e.target.value!==latest;$('pub').classList.toggle('old',old);$('pubtagt').textContent=old?'Pelan acara lama':'Pelan acara terkini';$('pubnote').textContent=old?'Ini pelan projek lama. Pilih yang paling atas untuk pelan terkini.':'Pelan sebenar untuk projek terbaru, disediakan oleh admin. Kad di bawah ialah saiz standard.';loadOne(e.target.value);};
  document.querySelectorAll('.pubbar [data-v]').forEach(b=>b.onclick=()=>{pv=b.dataset.v;show();});
  $('pubdl').onclick=async()=>{if(!cur)return;const b=$('pubdl');b.disabled=true;try{
   const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=$('pubimg').src;});

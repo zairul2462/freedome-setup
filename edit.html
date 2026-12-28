@@ -213,13 +213,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let uid=1;const nid=()=>'i'+(uid++)+Math.random().toString(36).slice(2,6);
 
 function presetB(){
- const L=[['gtt',4,4,0],['door',7,4.75,90,{n:'Pintu GTT',w:1.5}],['zone',12.85,3,0,{n:'Zon staf',w:3.9,d:5}],["laptop",11.6,3.4,90],['charge',14.3,1.72,90],['charge',14.3,3.82,90],["socket",11.9,5,0],
+ const L=[['gtt',4,4,0],['door',7,4.75,90,{n:'Pintu GTT',w:1.5}],['zone',12.85,3,0,{n:'Zon staf',w:4,d:5}],["laptop",11.6,3.4,90],['charge',14.3,1.72,90],['charge',14.3,3.82,90],["socket",11.9,5,0],
   ['qzone',9.1,4.75,0,{n:'Ruang menunggu GTT',w:3,d:2.3}],['moozone',4.5,12,0],['mootable',2.1,12,0],['mootable',4.5,12,0],['mootable',6.9,12,0],
   ['counter',11.5,13.5,90],['door',13,15,0],['route',0,0,0,{n:'Ke Moo-nvasion',pts:[[12.5,14.8],[12.5,12.2],[9,12.2]]}],['route',0,0,0,{n:'Ke GTT',pts:[[13.5,14.8],[13.5,6.6],[9.1,6.6],[9.1,6.1]]}],['adult',13.8,14.2,0]];
  return{hall:{w:15,d:15},grid:1,items:L.map(([t,x,y,r,o={}])=>fixRoute({id:nid(),type:t,x,y,rot:r,w:o.w??T[t].w,d:o.d??T[t].d,n:o.n??T[t].n,...(o.pts?{pts:o.pts}:{})}))};
 }
 function preset(){
- const L=[['arena',5.5,3.5,0],['zone',12.85,3,0,{n:'Zon staf',w:3.9,d:5}],["laptop",11.6,3.4,90],['charge',14.3,1.72,90],['charge',14.3,3.82,90],['door',8.6,6.5,0,{n:'Pintu arena',w:1.5}],
+ const L=[['arena',5.5,3.5,0],['zone',12.85,3,0,{n:'Zon staf',w:4,d:5}],["laptop",11.6,3.4,90],['charge',14.3,1.72,90],['charge',14.3,3.82,90],['door',8.6,6.5,0,{n:'Pintu arena',w:1.5}],
   ['qzone',5.9,8.3,0,{w:6.8,d:2.4}],['queue',10.2,8.6,90,{w:2.6}],["tv",1.4,7.8,90],
   ['moozone',4.5,12,0],['mootable',2.1,12,0],['mootable',4.5,12,0],['mootable',6.9,12,0],
   ['counter',11.5,13.5,90],['door',13,15,0],['route',0,0,0,{n:'Ke Moo-nvasion',pts:[[12.5,14.8],[12.5,12.2],[9,12.2]]}],['route',0,0,0,{n:'Ke arena',pts:[[13.5,14.8],[13.5,7],[9.5,7]]}],['adult',13.8,14.2,0],["socket",11.9,5,0]];
@@ -271,7 +271,16 @@ function itemTop(it,bad){
   o+=`<rect x="${-hw}" y="${-hd}" width="${w}" height="${d}" fill="${c}" fill-opacity=".14" stroke="${c}" stroke-width=".07" ${t.vr?'':'stroke-dasharray=".35 .2"'}/>`;
   if(t.vr){const step=1.25;[[[-hw,-hd],[hw,-hd]],[[hw,-hd],[hw,hd]],[[hw,hd],[-hw,hd]],[[-hw,hd],[-hw,-hd]]].forEach(([a,b])=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/step));for(let i=0;i<n;i++){const x=a[0]+(b[0]-a[0])*i/n,y=a[1]+(b[1]-a[1])*i/n;o+=`<rect x="${fm(x-.07)}" y="${fm(y-.07)}" width=".14" height=".14" fill="#2a2f38"/>`}})}
   const fs=Math.min(.5,Math.max(.26,Math.min(w,d)*.12));
-  o+=tx(-hw+.25,-hd+.3+fs,fs,c,it.n,800,'start')+tx(-hw+.25,-hd+.45+fs*2,fs*.75,c,LLp(w,d)[0],600,'start')+tx(-hw+.25,-hd+.5+fs*2.8,fs*.62,c,LLp(w,d)[1],600,'start');break;}
+  const ds=Math.max(.2,fs*.62),lw=it.n.length*fs*.58;
+  /* name in the middle; try other spots / smaller sizes if something sits under it */
+  const a0=-(it.rot||0)*Math.PI/180,others=st.items.filter(q=>q!==it&&!q.pts&&T[q.type].k!=='zone').map(q=>{const dx=q.x-it.x,dy=q.y-it.y,b=((q.rot||0)-(it.rot||0))*Math.PI/180,cb=Math.abs(Math.cos(b)),sb=Math.abs(Math.sin(b));return{x:dx*Math.cos(a0)-dy*Math.sin(a0),y:dx*Math.sin(a0)+dy*Math.cos(a0),ex:cb*q.w/2+sb*q.d/2+.3,ey:sb*q.w/2+cb*q.d/2+.3};});
+  const free=(y,z)=>{const hl=it.n.length*z*.29,top=y-z*.8,bot=y+z*.15;return others.every(q=>Math.abs(q.x)>=hl+q.ex+.05||q.y+q.ey<=top||q.y-q.ey>=bot);};
+  let ny=-hd-.14,nf=fs*.65;
+  outer:for(const z of [fs,fs*.8,fs*.65])for(const y of [z*.35,-hd/2+z*.35,hd/2+z*.35,-hd+ds*1.4+z]){if(free(y,z)){ny=y;nf=z;break outer;}}
+  o+=tx(0,ny,nf,c,it.n,800);
+  o+=tx(0,-hd+.12+ds*.95,ds,c,L(w),600);
+  {const x=-hw+.12+ds*.95,rr=flip?90:-90;o+=`<text x="${fm(x)}" y="0" font-size="${ds}" font-weight="600" fill="${c}" text-anchor="middle" font-family="Inter,sans-serif" paint-order="stroke" stroke="#fbfcfd" stroke-width="${ds*.18}" transform="rotate(${rr} ${fm(x)} 0)">${esc(L(d))}</text>`;}
+  break;}
  case'table':{
   o+=`<rect x="${-hw}" y="${-hd}" width="${w}" height="${d}" rx=".04" fill="${c}" stroke="#5b4636" stroke-width=".04"/>`;
   if(t.dev==='laptop')o+=`<rect x="-.2" y="${fm(-hd+.1)}" width=".4" height=".28" fill="#2b3039"/>`;

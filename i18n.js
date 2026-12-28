@@ -96,7 +96,9 @@ const D={
 'Siap. Laman Utama sudah dikemas kini.':'Done. The Home page is updated.','Simpan dibatalkan.':'Save cancelled.',
 'Tiada sambungan. Cuba lagi.':'No connection. Try again.','Tidak dapat buat gambar. Cuba lagi.':'Could not make the image. Try again.',
 'Tidak dapat salin secara automatik: kod sudah dipilih, tekan Ctrl+C.':'Could not copy automatically: the code is selected, press Ctrl+C.',
-'Kawasan':'Areas','Laluan':'Routes','Teks':'Text'
+'Kawasan':'Areas','BARU':'NEW','Pelan acara lama':'Older event plan','Saiz standard setiap permainan':'Standard size for each game',
+'Pelan sebenar untuk projek terbaru, disediakan oleh admin. Kad di bawah ialah saiz standard.':'The real plan for the newest project, made by the admin. The cards below are standard sizes.',
+'Ini pelan projek lama. Pilih yang paling atas untuk pelan terkini.':'This is an older project plan. Pick the top one for the latest plan.','Laluan':'Routes','Teks':'Text'
 };
 /* phrases inside longer or changing text (sizes, names, messages) */
 const P={
