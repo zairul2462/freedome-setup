@@ -80,3 +80,13 @@ header p{text-shadow:0 1px 6px #000,0 0 2px #000}
 .games .meta b{display:flex;flex-direction:column;align-items:end;font:800 16px/1.15 Inter,sans-serif;color:#fff;letter-spacing:0}
 .games .meta b small{font:600 11.5px Inter,sans-serif;color:#7df3ff}
 .hero{background:linear-gradient(90deg,rgba(7,4,15,.96),rgba(7,4,15,.86) 55%,rgba(7,4,15,.62)),url(assets/hero.jpg) center/cover!important}
+/* plans full width, product-coloured titles, tile glow */
+@media(min-width:1100px){body:not(.solo) .card.plan{grid-column:1/-1}}
+.card{scroll-margin-top:14px;--gc:168,85,247}
+#gtt{--gc:231,162,26}#arena{--gc:47,125,255}#moo{--gc:255,180,0}
+#gtt h2,#arena h2,#moo h2{-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px rgba(var(--gc),.45))}
+#gtt h2{background-image:linear-gradient(180deg,#ffe9a3,#f0b429 55%,#c27a00)}
+#arena h2{background-image:linear-gradient(90deg,#7fdcff,#2f7dff 48%,#ff3b3b 55%,#ff7a45)}
+#moo h2{background-image:linear-gradient(180deg,#fff48a,#ffbf00 55%,#ff7a00)}
+.card.flash{animation:fa-flash 5s ease-out}
+@keyframes fa-flash{0%,20%,40%,60%{box-shadow:0 0 0 3px rgba(var(--gc),1),0 0 46px rgba(var(--gc),.85)}10%,30%,50%,70%{box-shadow:0 0 0 2px rgba(var(--gc),.55),0 0 20px rgba(var(--gc),.4)}100%{box-shadow:0 12px 32px rgba(0,0,0,.4)}}

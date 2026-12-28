@@ -127,7 +127,7 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;color:
 <span class="sp"></span>
 <button id="undo" title="Ctrl+Z">Undo</button>
 <button id="redo" title="Ctrl+Y">Redo</button>
-<select id="preset" style="width:auto;max-width:190px" aria-label="Contoh pelan"><option value="">Contoh pelan…</option><option value="main">Pelan Laman Utama (terkini)</option><option value="a">A: Moo-nvasion + Arena VR (15 × 15 m)</option><option value="b">B: GTT + Moo-nvasion (12 × 13 m)</option></select>
+<select id="preset" style="width:auto;max-width:190px" aria-label="Contoh pelan"><option value="">Contoh pelan…</option><option value="main">Pelan Laman Utama (terkini)</option><option value="a">A: Moo-nvasion + Arena VR (15 × 15 m)</option><option value="b">B: GTT + Moo-nvasion (15 × 15 m)</option></select>
 <button id="clear">Kosongkan</button>
 <button id="code">Kod pelan</button>
 <button id="exp" class="on">Simpan gambar</button>
@@ -213,10 +213,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let uid=1;const nid=()=>'i'+(uid++)+Math.random().toString(36).slice(2,6);
 
 function presetB(){
- const L=[['gtt',3.5,3.5,0],['door',6.5,5.75,90,{n:'Pintu GTT',w:1.5}],['zone',9.35,2.15,0,{n:'Zon staf',w:4.3,d:3.3}],['laptop',8.42,1.9,0],['charge',10.52,1.9,0],['charge',10.52,3.15,0],['socket',8.4,3.2,0],
-  ['qzone',8.9,5.4,0,{n:'Ruang menunggu GTT',w:3.4,d:2.2}],['moozone',4.5,10,0],['mootable',2.1,10,0],['mootable',4.5,10,0],['mootable',6.9,10,0],
-  ['counter',9.5,11.5,90],['door',11,13,0],['route',0,0,0,{n:'Ke Moo-nvasion',pts:[[10.5,12.8],[10.5,9.5],[8.8,9.5]]}],['route',0,0,0,{n:'Ke GTT',pts:[[11.5,12.8],[11.5,5.75],[6.8,5.75]]}]];
- return{hall:{w:12,d:13},grid:1,items:L.map(([t,x,y,r,o={}])=>fixRoute({id:nid(),type:t,x,y,rot:r,w:o.w??T[t].w,d:o.d??T[t].d,n:o.n??T[t].n,...(o.pts?{pts:o.pts}:{})}))};
+ const L=[['gtt',4,4,0],['door',7,4.75,90,{n:'Pintu GTT',w:1.5}],['zone',12.85,3,0,{n:'Zon staf',w:3.9,d:5}],["laptop",11.6,3.4,90],['charge',14.3,1.72,90],['charge',14.3,3.82,90],["socket",11.9,5,0],
+  ['qzone',9.1,4.75,0,{n:'Ruang menunggu GTT',w:3,d:2.3}],['moozone',4.5,12,0],['mootable',2.1,12,0],['mootable',4.5,12,0],['mootable',6.9,12,0],
+  ['counter',11.5,13.5,90],['door',13,15,0],['route',0,0,0,{n:'Ke Moo-nvasion',pts:[[12.5,14.8],[12.5,12.2],[9,12.2]]}],['route',0,0,0,{n:'Ke GTT',pts:[[13.5,14.8],[13.5,6.6],[9.1,6.6],[9.1,6.1]]}],['adult',13.8,14.2,0]];
+ return{hall:{w:15,d:15},grid:1,items:L.map(([t,x,y,r,o={}])=>fixRoute({id:nid(),type:t,x,y,rot:r,w:o.w??T[t].w,d:o.d??T[t].d,n:o.n??T[t].n,...(o.pts?{pts:o.pts}:{})}))};
 }
 function preset(){
  const L=[['arena',5.5,3.5,0],['zone',12.85,3,0,{n:'Zon staf',w:3.9,d:5}],["laptop",11.6,3.4,90],['charge',14.3,1.72,90],['charge',14.3,3.82,90],['door',8.6,6.5,0,{n:'Pintu arena',w:1.5}],

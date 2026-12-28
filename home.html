@@ -60,6 +60,16 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 .pubbar .sp{flex:1}
 #pubstats dd,#pubitems dd{font-variant-numeric:tabular-nums}
 @media(max-width:900px){#pub .pgrid{grid-template-columns:minmax(0,1fr)!important}}
+.views{display:flex;gap:6px;flex-wrap:wrap}
+.views button{font:700 12.5px Inter,sans-serif;min-height:34px;padding:4px 14px;border-radius:99px;border:1px solid var(--line);background:var(--soft,#2c1a56);color:var(--ink);cursor:pointer}
+.figs{display:grid;gap:8px}
+.figs[data-v="2d"] .f3,.figs[data-v="3d"] .f2{display:none}
+.figs[data-v="all"] .f2 svg{max-height:250px;margin:0 auto}
+.plan .figs[data-v="all"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.plan .figs[data-v="all"] .f2 svg{max-height:none}
+.f2{display:flex;align-items:center}
+.sechead{grid-column:1/-1;margin:14px 0 -2px;font:900 clamp(15px,1.6vw,19px)/1.3 Orbitron,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7df3ff;text-shadow:0 0 12px rgba(34,211,238,.55);border-top:1px solid rgba(176,128,255,.3);padding-top:18px}
+@media(max-width:900px){.plan .figs[data-v="all"]{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="theme.css">
 </head>
@@ -99,18 +109,19 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 <div id="bars"></div>
 <div class="kit">
 <dl>
-<dt>Meja</dt><dd>3 meja kecil 3 × 3 ft (Moo-nvasion) + 4 meja 6 × 2 ft (sokongan)</dd>
+<dt>Meja</dt><dd>3 meja kecil 3 × 3 ft (Moo-nvasion) + 4 meja 6 × 2 ft (meja teknikal)</dd>
 <dt>Penghadang</dt><dd>Kira-kira 23 m (75 ft) untuk GTT + 31 m (102 ft) untuk arena, tiang setiap 1.5 m (5 ft)</dd>
 <dt>Soket</dt><dd>Meja laptop + 2 meja pengecas</dd>
 <dt>Lantai</dt><dd>Rata, tiada tiang atau anak tangga dalam kawasan permainan</dd>
 </dl>
 </div>
-<p class="note">Saiz kawasan sokongan dan panjang penghadang ialah cadangan.</p>
+<p class="note">Saiz kawasan meja teknikal dan panjang penghadang ialah cadangan.</p>
 </article>
 
 <article class="card" id="gtt">
 <div class="top"><div><span class="tag" style="background:#c88a00">GTT · VR penuh</span><h2>Gaza Time Tunnel</h2></div><div class="num">36 m²<small>6 × 6 m (20 × 20 ft)</small></div></div>
-<div class="fig" id="f-gtt"></div>
+<div class="views" role="group" aria-label="Paparan lukisan"><button type="button" data-v="all" class="on" aria-pressed="true">Umum</button><button type="button" data-v="2d" aria-pressed="false">2D</button><button type="button" data-v="3d" aria-pressed="false">3D</button></div>
+<div class="figs" data-v="all"><div class="fig f2" id="t-gtt"></div><div class="fig f3" id="f-gtt"></div></div>
 <dl>
 <dt>Saiz</dt><dd>6 m × 6 m (20 × 20 ft)</dd>
 <dt>Lantai</dt><dd>Rata, kosong sepenuhnya</dd>
@@ -123,7 +134,8 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 
 <article class="card" id="arena">
 <div class="top"><div><span class="tag" style="background:#1f6fd1">Laser Tag · Zombie · VR penuh</span><h2>Arena pertempuran</h2></div><div class="num">60 m²<small>10 × 6 m (33 × 20 ft)</small></div></div>
-<div class="fig" id="f-arena"></div>
+<div class="views" role="group" aria-label="Paparan lukisan"><button type="button" data-v="all" class="on" aria-pressed="true">Umum</button><button type="button" data-v="2d" aria-pressed="false">2D</button><button type="button" data-v="3d" aria-pressed="false">3D</button></div>
+<div class="figs" data-v="all"><div class="fig f2" id="t-arena"></div><div class="fig f3" id="f-arena"></div></div>
 <dl>
 <dt>Saiz</dt><dd>10 m × 6 m (33 × 20 ft)</dd>
 <dt>Lantai</dt><dd>Rata, terbuka, tiada tiang</dd>
@@ -137,7 +149,8 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 
 <article class="card" id="moo">
 <div class="top"><div><span class="tag" style="background:#7b3fd6">Moo-nvasion · Realiti campuran</span><h2>Permainan atas meja</h2></div><div class="num">32 m²<small>8 × 4 m (26 × 13 ft)</small></div></div>
-<div class="fig" id="f-moo"></div>
+<div class="views" role="group" aria-label="Paparan lukisan"><button type="button" data-v="all" class="on" aria-pressed="true">Umum</button><button type="button" data-v="2d" aria-pressed="false">2D</button><button type="button" data-v="3d" aria-pressed="false">3D</button></div>
+<div class="figs" data-v="all"><div class="fig f2" id="t-moo"></div><div class="fig f3" id="f-moo"></div></div>
 <dl>
 <dt>Saiz</dt><dd>8 m × 4 m (26 × 13 ft)</dd>
 <dt>Meja</dt><dd>3 (A, B, C), setiap satu 3 × 3 ft (0.91 m), tinggi 75 cm (2.5 ft)</dd>
@@ -148,18 +161,20 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 </article>
 
 <article class="card" id="support">
-<div class="top"><div><span class="tag" style="background:#2f3a4a">Sokongan</span><h2>Meja acara</h2></div><div class="num">4 meja<small>kawasan 9.4 × 3 m (31 × 10 ft)</small></div></div>
-<div class="fig" id="f-support"></div>
+<div class="top"><div><span class="tag">Meja teknikal</span><h2>Meja teknikal</h2></div><div class="num">× 4 meja<small>6 × 2 ft (1.83 × 0.61 m) setiap satu</small></div></div>
+<div class="views" role="group" aria-label="Paparan lukisan"><button type="button" data-v="all" class="on" aria-pressed="true">Umum</button><button type="button" data-v="2d" aria-pressed="false">2D</button><button type="button" data-v="3d" aria-pressed="false">3D</button></div>
+<div class="figs" data-v="all"><div class="fig f2" id="t-support"></div><div class="fig f3" id="f-support"></div></div>
 <dl>
-<dt>Meja</dt><dd>6 × 2 ft (1.83 × 0.61 m) setiap satu</dd>
-<dt>Guna</dt><dd>1 kaunter · 1 laptop teknikal · 2 pengecas</dd>
-<dt>Soket</dt><dd>Meja laptop + kedua-dua meja pengecas</dd>
-<dt>Letak</dt><dd>Kaunter di pintu masuk; laptop dan pengecas di belakang, dekat arena</dd>
+<dt>1 × Kaunter</dt><dd>Pendaftaran dan bayaran, di pintu masuk</dd>
+<dt>1 × Laptop teknikal</dt><dd>Komputer riba untuk mula dan pantau sesi, perlu soket</dd>
+<dt>2 × Pengecas VR</dt><dd>Stesen pengecasan set kepala, perlu soket</dd>
+<dt>Saiz</dt><dd>6 × 2 ft (1.83 × 0.61 m), tinggi 75 cm (2.5 ft)</dd>
 </dl>
+<p class="note">Susun atur berbeza ikut dewan, jadi ini senarai meja yang perlu. Contoh letak ada dalam Pelan A dan B.</p>
 </article>
 
 <article class="card" id="spec">
-<div class="top"><div><span class="tag" style="background:#0e7490">Dari risalah</span><h2>Spesifikasi teknikal</h2></div><div class="num">Quest 3<small>semua permainan</small></div></div>
+<div class="top"><div><span class="tag">Spesifikasi teknikal</span><h2>Peralatan &amp; sistem</h2></div><div class="num">Quest 3<small>semua permainan</small></div></div>
 <dl>
 <dt>Set kepala</dt><dd>Meta Quest 3, kandungan dimuatkan dalam peranti</dd>
 <dt>Audio</dt><dd>Audio ruang terbina dalam set kepala</dd>
@@ -171,10 +186,13 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 </dl>
 </article>
 
+<h2 class="sechead">Cadangan pelan dan susun atur teknikal bagi saiz 15 m × 15 m (49 × 49 ft)</h2>
+
 <article class="card plan" id="plan">
 <div class="top"><div><span class="tag" style="background:#e0701b">Pelan dewan A</span><h2>Moo-nvasion + Arena VR</h2></div><div class="num">225 m²<small>15 × 15 m (49 × 49 ft)</small></div></div>
+<div class="views" role="group" aria-label="Paparan lukisan"><button type="button" data-v="all" class="on" aria-pressed="true">Umum</button><button type="button" data-v="2d" aria-pressed="false">2D</button><button type="button" data-v="3d" aria-pressed="false">3D</button></div>
+<div class="figs" data-v="all"><div class="fig f2" id="t-plan"></div><div class="fig f3" id="f-plan"></div></div>
 <div class="pgrid">
-<div class="fig" id="f-plan"></div>
 <div class="side">
 <div><h3>Laluan pengunjung</h3>
 <ol>
@@ -196,9 +214,10 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 </article>
 
 <article class="card plan" id="plan2">
-<div class="top"><div><span class="tag" style="background:#e0701b">Pelan dewan B</span><h2>GTT + Moo-nvasion</h2></div><div class="num">156 m²<small>12 × 13 m (39 × 43 ft)</small></div></div>
+<div class="top"><div><span class="tag" style="background:#e0701b">Pelan dewan B</span><h2>GTT + Moo-nvasion</h2></div><div class="num">225 m²<small>15 × 15 m (49 × 49 ft)</small></div></div>
+<div class="views" role="group" aria-label="Paparan lukisan"><button type="button" data-v="all" class="on" aria-pressed="true">Umum</button><button type="button" data-v="2d" aria-pressed="false">2D</button><button type="button" data-v="3d" aria-pressed="false">3D</button></div>
+<div class="figs" data-v="all"><div class="fig f2" id="t-plan2"></div><div class="fig f3" id="f-plan2"></div></div>
 <div class="pgrid">
-<div class="fig" id="f-plan2"></div>
 <div class="side">
 <div><h3>Laluan pengunjung</h3>
 <ol>
@@ -212,9 +231,9 @@ body.solo.wide .cards{grid-template-columns:minmax(0,1300px)}
 <dt><span class="key" style="background:#c88a00"></span>GTT</dt><dd>6 × 6 m (20 × 20 ft), penghadang, pintu di sisi kanan</dd>
 <dt><span class="key" style="background:#7b3fd6"></span>Moo-nvasion</dt><dd>8 × 4 m (26 × 13 ft), 3 meja (A, B, C)</dd>
 <dt><span class="key" style="background:#e0701b"></span>Kaunter</dt><dd>1 meja 6 ft, di pintu masuk</dd>
-<dt><span class="key" style="background:#5d6472"></span>Zon staf</dt><dd>4.3 × 3.3 m (14 × 11 ft) di belakang kanan: laptop teknikal + 2 meja pengecas</dd>
+<dt><span class="key" style="background:#5d6472"></span>Zon staf</dt><dd>4 × 5 m (13 × 16 ft) di belakang kanan: laptop teknikal + 2 meja pengecas</dd>
 </dl></div>
-<p class="note">Saiz dewan 12 × 13 m (39 × 43 ft) ialah cadangan paling kecil untuk dua permainan ini dengan laluan selesa. Dewan lebih besar = laluan lebih luas.</p>
+<p class="note">Dewan sama 15 × 15 m (49 × 49 ft) seperti Pelan A; hanya susunan booth di dalam berubah.</p>
 </div>
 </div>
 </article>
@@ -267,8 +286,8 @@ function arrow(p0,p1,p2,p3,c,w){
  const d='M'+sp.map(pt).join(' L');
  return`<path d="${d}" fill="none" stroke="#fff" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><polygon points="${head.map(pt).join(' ')}" fill="${c}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`;
 }
-function scene(el,{W,D,Hm,floor,edge,items,top,under,dimX,dimY,fw=560}){
- const off=.6+(W+D)*.02,pad=22;
+function scene(el,{W,D,Hm,floor,edge,items,top,under,dimX,dimY,fw=560,pad=22}){
+ const off=.6+(W+D)*.02;
  s=(fw-2*pad)/((W+D+2*off)*C);
  ox=pad+(D+off)*C*s; oy=pad+Hm*s;
  const H=oy+(W+D+off)*.5*s+pad+14;
@@ -285,102 +304,115 @@ function scene(el,{W,D,Hm,floor,edge,items,top,under,dimX,dimY,fw=560}){
  document.getElementById(el).innerHTML=`<svg viewBox="0 0 ${fw} ${H.toFixed(0)}" role="img" aria-label="Pelan lantai ${dimX} kali ${dimY}, ikut skala">${g}</svg>`;
 }
 
-/* ===== Hall plan 15 x 15 ===== */
-{const kid=['#7b8494','#7b8494','#7b8494','#7b8494','#7b8494'],T=.914,th=.75,O='#e0701b';
- const tabs=[[2.1,12,'A',4],[4.5,12,'B',3],[6.9,12,'C',3]];
- scene('f-plan',{W:15,D:15,Hm:2.1,floor:'#f5f6f8',edge:'#2f3a4a',dimX:'15 m (49 ft)',dimY:'15 m (49 ft)',fw:1000,
-  under:()=>rect(.5,.5,10,6,'#e6e9ee','#3b4352',2)+rect(10.9,.5,3.9,5,'#e3e6eb','#5d6472',2,'6 4')+rect(.5,10,8,4,'#eceef1','#3b4352',2)+rect(2.5,7.1,6.8,2.4,'#f6f7f8','#e0701b',1.5,'6 4')
-   +poly([[12,15,0],[14,15,0],[14,15.25,0],[12,15.25,0]],O,O,1)
-   +arrow([13,16.3],[13,15.4],[13,14.8],[12.95,13.9],O,7)
-   +arrow([12.6,13.2],[12.2,12.2],[10.5,11.9],[8.8,11.9],O,7)
-   +arrow([13.2,12.9],[13.6,9.5],[11,7.6],[9.1,7.0],O,7),
-  items:()=>{const it=[...barrier(.5,.5,10,6,1.25,1,'#3b4352',[2,1])];
-   it.push(person(5.2,2.4,1.75,"#3b4352",true),person(6.3,3.7,1.75,"#3b4352",true),person(8.3,1.9,1.75,"#7b8494",true),person(9.2,3.3,1.75,"#7b8494",true));
-   it.push(person(9.9,7.3,1.75,'#2f3a4a',false),person(5.2,8.2,1.75,'#7b8494',false),person(6.2,8.5,1.2,'#7b8494',false));
-   tabs.forEach(([cx,cy,n,k],ti)=>{it.push({d:cx+cy,svg:table(cx-T/2,cy-T/2,T,T,th,'#e2e5ea')});
-    [[cx,cy-.85],[cx-.85,cy],[cx+.85,cy],[cx,cy+.85]].slice(0,k).forEach(([x,y],i)=>it.push(person(x,y,1.2,kid[(i+ti)%5],true)));});
-   it.push(person(4.5,13.55,1.75,'#2f3a4a',false));
-   /* reception along y, beside the entrance path */
-   it.push({d:11.5+13.5,svg:table(11.2,12.6,.61,1.83,th,'#e2e5ea')+box(11.3,13.3,th,.03,.45,.3,O)},person(10.75,13.5,1.75,'#2f3a4a',false),person(13.7,14.3,1.75,'#7b8494',false));
-   /* staff zone: laptop table + 2 charging tables */
-   it.push({d:11.5+2.4,svg:table(11.2,1.5,.61,1.83,th,'#e9edf2')+box(11.35,2.2,th,.26,.38,.02,'#3a404c')+box(11.33,2.2,th+.02,.02,.38,.25,'#2b3039')},person(12.2,2.4,1.75,'#2f3a4a',false));
-   [.8,2.9].forEach(y=>{let o=table(14,y,.61,1.83,th,'#e9edf2');for(let k=0;k<6;k++)o+=box(14.2,y+.12+k*.28,th,.14,.2,.1,'#f4f5f7');it.push({d:14.3+y+.9,svg:o});});
+/* ===== one model per drawing -> 3D (iso) + 2D (top view) ===== */
+const O='#e0701b',INK='#3b4352',T9=.914,TH=.75;
+const gapSeg=(z)=>{const b=z.bar;if(!b||!b.gap)return null;const[si,ix]=b.gap,S=[[z.x,z.y,1,0,z.w],[z.x+z.w,z.y,0,1,z.d],[z.x+z.w,z.y+z.d,-1,0,z.w],[z.x,z.y+z.d,0,-1,z.d]][si],[sx,sy,dx,dy,L]=S,n=Math.round(L/b.step),a=[sx+dx*ix*L/n,sy+dy*ix*L/n],e=[sx+dx*(ix+1)*L/n,sy+dy*(ix+1)*L/n];return{a,e,c:[(a[0]+e[0])/2,(a[1]+e[1])/2],side:si};};
+function dev3(t){const along=t.w>=t.d,cx=t.x+t.w/2,cy=t.y+t.d/2;let o='';
+ if(t.dev==='laptop'){const w=along?.38:.26,d=along?.26:.38;o+=box(cx-w/2,cy-d/2,TH,w,d,.02,'#3a404c')+(along?box(cx-w/2,cy-d/2-.02,TH+.02,w,.02,.25,'#2b3039'):box(cx-w/2-.02,cy-d/2,TH+.02,.02,d,.25,'#2b3039'));}
+ if(t.dev==='charge'){for(let k=0;k<6;k++){const s=-0.7+k*.28;o+=along?box(cx+s-.1,cy-.07,TH,.2,.14,.1,'#f4f5f7'):box(cx-.07,cy+s-.1,TH,.14,.2,.1,'#f4f5f7');}}
+ return o;}
+function iso3(el,M){
+ scene(el,{W:M.W,D:M.D,Hm:M.Hm||2.1,pad:M.pad||22,floor:M.floor||'#f1f2f4',edge:INK,dimX:M.dimX,dimY:M.dimY,fw:M.fw||560,
+  under:()=>(M.zones||[]).map(z=>z.fill?rect(z.x,z.y,z.w,z.d,z.fill,z.stroke||INK,z.dash?1.5:2,z.dash?'6 4':''):'').join('')
+   +(M.doors||[]).map(d=>poly([[d.x0,d.y,0],[d.x1,d.y,0],[d.x1,d.y+.25,0],[d.x0,d.y+.25,0]],O,O,1)).join('')
+   +(M.arrows||[]).map(a=>arrow(...a.p,O,7)).join(''),
+  items:()=>{const it=[];
+   for(const z of M.zones||[])if(z.bar)it.push(...barrier(z.x,z.y,z.w,z.d,z.bar.step,z.bar.h||1,INK,z.bar.gap));
+   for(const t of M.tables||[])it.push({d:t.x+t.w/2+t.y+t.d/2,svg:table(t.x,t.y,t.w,t.d,TH,t.top||'#e2e5ea')+dev3(t)});
+   for(const p of M.people||[])it.push(person(p.x,p.y,p.H||1.75,p.col||'#7b8494',p.vr));
    return it;},
-  top:()=>txt(...P(2.6,3,0),"Arena VR · 10 × 6 m (33 × 20 ft)",{size:19,w:800,c:"#3b4352"})
-   +txt(...P(12.85,5.1,0),'Zon staf',{size:17,w:800,c:'#5d6472'})
-   +txt(...P(4.5,14.75,0),"Moo-nvasion · 8 × 4 m (26 × 13 ft)",{size:19,w:800,c:"#3b4352",rot:30})
-   +txt(...P(5.9,9.35,0),'Ruang menunggu',{size:16,w:800,c:'#5d6472',rot:30})
-   +tabs.map(([cx,cy,n])=>txt(...P(cx,cy,th+.05),n,{size:20,w:800,c:'#3b4352'})).join('')
-   +label(13,15.1,0,"Pintu masuk",60,34,O,18)
-   +label(11.5,13.5,th,"Kaunter",-60,70,O,18)
-   +label(11.5,2.4,th,"Laptop teknikal",70,-130,"#15181f",16)
-   +label(14.3,3.7,th,"2 meja pengecas",-110,60,"#15181f",16)
-   
-   +txt(...P(11.6,10.6,0),'ke arena',{size:16,w:800,c:O})
-   +txt(...P(9.9,11.2,0),"ke meja",{size:16,w:800,c:O})
-   +hmark(9.9,7.3,1.75,'1.75 m (5.7 ft)')});
+  top:()=>{let g='';
+   for(const z of M.zones||[])if(z.t3)g+=txt(...P(z.t3[0],z.t3[1],0),z.t3[3]||z.name,{size:z.t3[2]||17,w:800,c:z.lc||INK,rot:z.t3[4]});
+   for(const t of M.tables||[])if(t.letter)g+=txt(...P(t.x+t.w/2,t.y+t.d/2,TH+.05),t.letter,{size:M.fw>700?20:22,w:800,c:INK});
+   for(const n of M.notes3||[])g+=label(n[0],n[1],n[2],n[3],n[4],n[5],n[6]||'#15181f',n[7]);
+   for(const n of M.texts3||[])g+=txt(...P(n[0],n[1],0),n[2],{size:n[3]||16,w:800,c:n[4]||O,rot:n[5]});
+   for(const p of M.people||[])if(p.mark)g+=hmark(p.x,p.y,p.H||1.75,p.mark,p.markL);
+   for(const h of M.hmarks||[])g+=hmark(...h);
+   return g;}});
 }
-
-/* ===== Hall plan B: GTT + Moo-nvasion, 12 x 13 ===== */
-{const kid=['#7b8494','#7b8494','#7b8494','#7b8494','#7b8494'],T=.914,th=.75,O='#e0701b',G='#3b4352';
- const tabs=[[2.1,10,'A',4],[4.5,10,'B',3],[6.9,10,'C',3]];
- scene('f-plan2',{W:12,D:13,Hm:2.1,floor:'#f5f6f8',edge:'#2f3a4a',dimX:'12 m (39 ft)',dimY:'13 m (43 ft)',fw:1000,
-  under:()=>rect(.5,.5,6,6,'#f1f2f4',G,2)+rect(7.2,.5,4.3,3.3,'#e3e6eb','#5d6472',2,'6 4')+rect(.5,8,8,4,'#eceef1','#3b4352',2)+rect(7.2,4.3,3.4,2.2,'#f6f7f8',O,1.5,'6 4')
-   +poly([[10,13,0],[12,13,0],[12,13.25,0],[10,13.25,0]],O,O,1)
-   +arrow([10.6,14.3],[10.6,13.7],[10.6,13.2],[10.6,12.5],O,7)
-   +arrow([10.4,12.1],[10.4,10.4],[10.1,9.5],[8.8,9.5],O,7)
-   +arrow([11.3,12.1],[11.5,7.2],[11.2,5.75],[6.9,5.75],O,7),
-  items:()=>{const it=[...barrier(.5,.5,6,6,1.5,.95,G,[1,3])];
-   it.push(person(3.5,3.5,1.75,G,true),person(8.4,5.1,1.75,'#7b8494',false),person(9.3,5.5,1.2,'#7b8494',false));
-   tabs.forEach(([cx,cy,n,k],ti)=>{it.push({d:cx+cy,svg:table(cx-T/2,cy-T/2,T,T,th,'#e2e5ea')});
-    [[cx,cy-.85],[cx-.85,cy],[cx+.85,cy],[cx,cy+.85]].slice(0,k).forEach(([x,y],i)=>it.push(person(x,y,1.2,kid[(i+ti)%5],true)));});
-   it.push(person(4.5,11.6,1.75,'#2f3a4a',false));
-   it.push({d:9.5+11.5,svg:table(9.2,10.6,.61,1.83,th,'#e2e5ea')+box(9.3,11.3,th,.03,.45,.3,O)},person(8.85,11.5,1.75,'#2f3a4a',false));
-   it.push({d:8.4+1.3,svg:table(7.5,1,1.83,.61,th,'#e9edf2')+box(8.2,1.1,th,.38,.26,.02,'#3a404c')+box(8.2,1.08,th+.02,.38,.02,.25,'#2b3039')},person(8.4,.7,1.75,'#2f3a4a',false));
-   [1,2.3].forEach(y=>{let o=table(9.6,y,1.83,.61,th,'#e9edf2');for(let k=0;k<6;k++)o+=box(9.72+k*.28,y+.2,th,.2,.14,.1,'#f4f5f7');it.push({d:10.5+y+.3,svg:o});});
-   return it;},
-  top:()=>txt(...P(1.9,2.2,0),"GTT · 6 × 6 m (20 × 20 ft)",{size:19,w:800,c:G})
-   +txt(...P(9.35,3.45,0),'Zon staf',{size:17,w:800,c:'#5d6472'})
-   +txt(...P(4.5,12.75,0),"Moo-nvasion · 8 × 4 m (26 × 13 ft)",{size:19,w:800,c:"#3b4352",rot:30})
-   +txt(...P(8.9,4.65,0),'Ruang menunggu',{size:15,w:800,c:'#5d6472',rot:30})
-   +tabs.map(([cx,cy,n])=>txt(...P(cx,cy,th+.05),n,{size:20,w:800,c:'#3b4352'})).join('')
-   +label(11,13.1,0,"Pintu masuk",60,34,O,18)
-   +label(9.5,11.5,th,"Kaunter",-60,70,O,18)
-   +label(8.4,1.3,th,"Laptop teknikal",40,-120,"#15181f",16)
-   +label(10.5,2.6,th,"2 meja pengecas",40,-80,"#15181f",16)
-   +txt(...P(11.9,8.6,0),'ke GTT',{size:16,w:800,c:O})
-   +txt(...P(9.7,9.0,0),"ke meja",{size:16,w:800,c:O})
-   +hmark(3.5,3.5,1.75,'1.75 m (5.7 ft)')});
+function top2(el,M){
+ const W=M.W,D=M.D,b=Math.max(W,D),m=b*.1+.9,r=b*.14+.9,vw=W+m+r,vh=D+m+r,fs=Math.max(vw,vh)*(M.k2||.05),f=v=>(Math.round(v*1000)/1000);
+ const T=(x,y,t,o={})=>`<text x="${f(x)}" y="${f(y)}" font-family="Inter,sans-serif" font-size="${f(o.s||fs)}" font-weight="${o.w||700}" fill="${o.c||'#15181f'}" text-anchor="${o.a||'middle'}"${o.rot!=null?` transform="rotate(${o.rot} ${f(x)} ${f(y)})"`:''} paint-order="stroke" stroke="#f7f8fa" stroke-width="${f(fs*.3)}" stroke-linejoin="round">${t}</text>`;
+ let g=`<rect x="0" y="0" width="${W}" height="${D}" fill="#f7f8fa" stroke="#2f3a4a" stroke-width="${f(fs*.12)}"/>`;
+ if(b>=2.5){for(let i=1;i<W;i++)g+=`<line x1="${i}" y1="0" x2="${i}" y2="${D}" stroke="#00000016" stroke-width="${f(fs*.05)}"/>`;for(let j=1;j<D;j++)g+=`<line x1="0" y1="${j}" x2="${W}" y2="${j}" stroke="#00000016" stroke-width="${f(fs*.05)}"/>`;}
+ for(const z of M.zones||[]){
+  if(z.fill)g+=`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.d}" fill="${z.fill}" stroke="${z.stroke||INK}" stroke-width="${f(fs*(z.dash?.08:.1))}"${z.dash?` stroke-dasharray="${f(fs*.5)} ${f(fs*.3)}"`:''}/>`;
+  if(z.bar){const G=gapSeg(z),pts=[[z.x,z.y],[z.x+z.w,z.y],[z.x+z.w,z.y+z.d],[z.x,z.y+z.d]];let d='';
+   for(let s=0;s<4;s++){const a=pts[s],e=pts[(s+1)%4];if(G&&G.side===s){d+=`M${a[0]} ${a[1]}L${f(G.a[0])} ${f(G.a[1])}M${f(G.e[0])} ${f(G.e[1])}L${e[0]} ${e[1]}`;}else d+=`M${a[0]} ${a[1]}L${e[0]} ${e[1]}`;}
+   g+=`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${f(fs*.28)}" stroke-linecap="square"/>`;
+   if(G){const out=[[0,-1],[1,0],[0,1],[-1,0]][G.side];g+=T(G.c[0]+out[0]*fs*1.3,G.c[1]+out[1]*fs*1.3+fs*.35,'Masuk',{s:fs*.85,c:O,a:out[0]?(out[0]>0?'start':'end'):'middle'});}}
+  if(z.name&&z.t2!==false){const zs=z.dash?.8:1.05,tx=z.x+fs*.5,ty=z.y+fs*1.35*zs;g+=T(tx,ty,z.name,{s:fs*zs,w:800,a:'start',c:z.lc||INK});if(z.sub)g+=T(tx,ty+fs*1.15,z.sub,{s:fs*.8,w:600,a:'start',c:'#5d6472'});}
+ }
+ for(const t of M.tables||[]){g+=`<rect x="${f(t.x)}" y="${f(t.y)}" width="${f(t.w)}" height="${f(t.d)}" rx="${f(Math.min(t.w,t.d)*.08)}" fill="${t.top||'#e2e5ea'}" stroke="#5d6472" stroke-width="${f(fs*.07)}"/>`;
+  if(t.letter)g+=T(t.x+t.w/2,t.y+t.d/2+fs*.4,t.letter,{s:fs*1.1,w:800,c:INK});
+  if(t.n2)g+=T(t.x+t.w/2+(t.n2[1]||0),t.y+t.d/2+(t.n2[2]||0),t.n2[0],{s:fs*.8,w:600,c:'#5d6472',rot:t.n2[3]});}
+ for(const p of M.people||[])g+=`<circle cx="${p.x}" cy="${p.y}" r="${f((p.H||1.75)>1.5?.22:.17)}" fill="#7b8494" stroke="#fff" stroke-width="${f(fs*.06)}"/>`;
+ for(const d of M.doors||[])g+=`<line x1="${d.x0}" y1="${d.y}" x2="${d.x1}" y2="${d.y}" stroke="${O}" stroke-width="${f(fs*.4)}"/>`+T(d.x0-fs*.3,d.y+fs*1.05,'Pintu masuk',{s:fs*.85,c:O,a:'end'});
+ for(const a of M.arrows||[]){const[p0,p1,p2,p3]=a.p,pts=[];for(let i=0;i<=24;i++){const t=i/24,u=1-t;pts.push([0,1].map(k=>u*u*u*p0[k]+3*u*u*t*p1[k]+3*u*t*t*p2[k]+t*t*t*p3[k]));}
+  const e=pts[pts.length-1],q=pts[pts.length-3],an=Math.atan2(e[1]-q[1],e[0]-q[0]),L=fs*1.1,hd=[[e[0]+Math.cos(an)*L*.4,e[1]+Math.sin(an)*L*.4],[e[0]+Math.cos(an+2.5)*L,e[1]+Math.sin(an+2.5)*L],[e[0]+Math.cos(an-2.5)*L,e[1]+Math.sin(an-2.5)*L]];
+  g+=`<path d="M${pts.map(p=>f(p[0])+' '+f(p[1])).join(' L')}" fill="none" stroke="${O}" stroke-width="${f(fs*.32)}" stroke-linecap="round" stroke-linejoin="round"/><polygon points="${hd.map(p=>f(p[0])+','+f(p[1])).join(' ')}" fill="${O}"/>`;}
+ for(const n of M.texts2||[])g+=T(n[0],n[1],n[2],{s:fs*(n[4]||.85),c:n[3]||O,a:n[5]||'middle'});
+ const yb=D+r*.32,xr=W+r*.32,tk=fs*.45;
+ g+=`<g stroke="#15181f" stroke-width="${f(fs*.07)}"><line x1="0" y1="${f(yb)}" x2="${W}" y2="${f(yb)}"/><line x1="0" y1="${f(yb-tk)}" x2="0" y2="${f(yb+tk)}"/><line x1="${W}" y1="${f(yb-tk)}" x2="${W}" y2="${f(yb+tk)}"/><line x1="${f(xr)}" y1="0" x2="${f(xr)}" y2="${D}"/><line x1="${f(xr-tk)}" y1="0" x2="${f(xr+tk)}" y2="0"/><line x1="${f(xr-tk)}" y1="${D}" x2="${f(xr+tk)}" y2="${D}"/></g>`;
+ g+=T(W/2,yb+fs*1.45,M.dimX,{s:fs*1.1,w:800})+T(xr+fs*1.45,D/2,M.dimY,{s:fs*1.1,w:800,rot:90});
+ document.getElementById(el).innerHTML=`<svg viewBox="${f(-m)} ${f(-m)} ${f(vw)} ${f(vh)}" role="img" aria-label="Pandangan atas ${M.dimX} kali ${M.dimY}">${g}</svg>`;
 }
+const draw=(id,M)=>{iso3('f-'+id,M);top2('t-'+id,M);};
 
-scene('f-gtt',{W:6,D:6,Hm:2.1,floor:'#f1f2f4',edge:'#3b4352',dimX:'6 m (20 ft)',dimY:'6 m (20 ft)',
- items:()=>[...barrier(0,0,6,6,1.5,.95,'#3b4352',[2,1]),person(3,3,1.75,'#3b4352',true),person(4.1,6.55,1.75,'#2f3a4a',false)],
- top:()=>hmark(3,3,1.75,'1.75 m (5.7 ft)')+label(3,3,1.9,'Pemain',-45,-30)+label(4.1,6.55,1.5,'Staf',50,20)+label(3.75,6,.9,'Masuk',-90,-8)});
+/* single cards */
+draw('gtt',{W:6,D:6,dimX:'6 m (20 ft)',dimY:'6 m (20 ft)',
+ zones:[{x:0,y:0,w:6,d:6,bar:{step:1.5,h:.95,gap:[3,1]}}],
+ people:[{x:3.4,y:3,vr:1,mark:'1.75 m (5.7 ft)'}],
+ notes3:[[0,3.75,.9,'Masuk',-30,-46,O,15]]});
+draw('arena',{W:10,D:6,dimX:'10 m (33 ft)',dimY:'6 m (20 ft)',
+ zones:[{x:0,y:0,w:10,d:6,bar:{step:1.5,h:1,gap:[3,1]}}],
+ people:[{x:5.2,y:3,vr:1,mark:'1.75 m (5.7 ft)'}],
+ notes3:[[0,3.75,.95,'Masuk',-30,-46,O,15],[5,0,1,'Penghadang',30,-36]]});
+draw('moo',{W:8,D:4,dimX:'8 m (26 ft)',dimY:'4 m (13 ft)',
+ tables:[[1.6,'A'],[4,'B'],[6.4,'C']].map(([cx,l])=>({x:cx-T9/2,y:2-T9/2,w:T9,d:T9,letter:l})),
+ people:[{x:4,y:-.75,H:1.75,mark:'1.75 m (5.7 ft)'},{x:1.6,y:1.05,H:1.2,vr:1}],
+ notes3:[[4,-.75,1.5,'Staf (di luar)',-40,-30]],
+ texts2:[[4,3.45,'Meja 3 × 3 ft (0.91 m)','#5d6472',.8]]});
+draw('support',{W:1.83,D:.61,Hm:.85,fw:560,pad:150,dimX:'1.83 m (6 ft)',dimY:'0.61 m (2 ft)',
+ tables:[{x:0,y:0,w:1.83,d:.61}],
+ hmarks:[[1.83,0,.75,'75 cm (2.5 ft)']]});
 
-scene('f-arena',{W:10,D:6,Hm:2.1,floor:'#f1f2f4',edge:'#3b4352',dimX:'10 m (33 ft)',dimY:'6 m (20 ft)',
- items:()=>[...barrier(0,0,10,6,1.5,1,'#3b4352',[1,2]),person(2.8,2.2,1.75,'#3b4352',true),person(3.8,3.6,1.75,'#3b4352',true),person(6.6,2.4,1.75,'#7b8494',true),person(7.4,3.9,1.75,'#7b8494',true),person(10.7,3.75,1.75,'#2f3a4a',false)],
- top:()=>hmark(3.8,3.6,1.75,'1.75 m (5.7 ft)')+label(7.4,3.9,1.8,'Pemain',40,40)+label(10,3.75,.95,'Masuk',50,-36)+label(0,3,1,'Penghadang',-20,-50)});
+/* hall plans, both 15 x 15 m */
+const planBase=()=>({W:15,D:15,fw:1000,k2:.026,dimX:'15 m (49 ft)',dimY:'15 m (49 ft)',
+ zones:[{x:10.9,y:.5,w:3.9,d:5,fill:'#e3e6eb',dash:1,name:'Zon staf',t3:[12.85,5.1,17]},
+  {x:.5,y:10,w:8,d:4,fill:'#eceef1',name:'Moo-nvasion',sub:'8 × 4 m (26 × 13 ft)',t3:[4.5,14.75,18,'Moo-nvasion · 8 × 4 m (26 × 13 ft)',30]}],
+ tables:[...[[2.1,'A'],[4.5,'B'],[6.9,'C']].map(([cx,l])=>({x:cx-T9/2,y:12-T9/2,w:T9,d:T9,letter:l})),
+  {x:11.2,y:12.6,w:.61,d:1.83,n2:['Kaunter',-.95,0,90]},
+  {x:11.2,y:1.5,w:.61,d:1.83,dev:'laptop',n2:['Laptop',.75,0,90]},
+  {x:14,y:.8,w:.61,d:1.83,dev:'charge'},{x:14,y:2.9,w:.61,d:1.83,dev:'charge',n2:['Pengecas ×2',-.8,-1,90]}],
+ doors:[{x0:12,x1:14,y:15}],
+ arrows:[{p:[[13,16.3],[13,15.4],[13,14.8],[12.95,13.9]]},{p:[[12.6,13.2],[12.2,12.2],[10.5,11.9],[8.8,11.9]]}],
+ notes3:[[13,15.1,0,'Pintu masuk',60,34,O,18],[11.5,13.5,TH,'Kaunter',-60,70,O,18],[11.5,2.4,TH,'Laptop teknikal',70,-130,'#15181f',16],[14.3,3.7,TH,'2 meja pengecas',-110,60,'#15181f',16]],
+ texts3:[[9.9,11.2,'ke meja']],texts2:[[9.9,11.5,'ke meja']]});
+{const A=planBase();
+ A.zones.unshift({x:.5,y:.5,w:10,d:6,fill:'#e6e9ee',name:'Arena VR',sub:'10 × 6 m (33 × 20 ft)',bar:{step:1.25,h:1,gap:[2,1]},t3:[2.6,3,19,'Arena VR · 10 × 6 m (33 × 20 ft)']},
+  {x:2.5,y:7.1,w:6.8,d:2.4,fill:'#f6f7f8',stroke:O,dash:1,name:'Ruang menunggu',lc:'#5d6472',t3:[5.9,9.35,16,'Ruang menunggu',30]});
+ A.arrows.push({p:[[13.2,12.9],[13.6,9.5],[11,7.6],[9.1,7.0]]});
+ A.people=[{x:5.2,y:3.4,vr:1,mark:'1.75 m (5.7 ft)'}];
+ A.texts3.push([11.6,10.6,'ke arena']);A.texts2.push([12.4,9.6,'ke arena']);
+ draw('plan',A);}
+{const B=planBase();
+ B.zones.unshift({x:1,y:1,w:6,d:6,fill:'#e6e9ee',name:'GTT',sub:'6 × 6 m (20 × 20 ft)',bar:{step:1.5,h:.95,gap:[1,2]},t3:[2.4,2.6,19,'GTT · 6 × 6 m (20 × 20 ft)']},
+  {x:7.6,y:3.6,w:3,d:2.3,fill:'#f6f7f8',stroke:O,dash:1,name:'Menunggu',lc:'#5d6472',t3:[8.9,5.6,15,'Ruang menunggu',30]});
+ B.arrows.push({p:[[13.2,12.9],[13.6,9],[11.4,6.7],[9.2,6.15]]});
+ B.people=[{x:4,y:4.2,vr:1,mark:'1.75 m (5.7 ft)'}];
+ B.texts3.push([11.9,9.2,'ke GTT']);B.texts2.push([12.6,8.6,'ke GTT']);
+ draw('plan2',B);}
 
-{const T=.914,th=.75,tabs=[[1.6,2,'A',4],[4,2,'B',3],[6.4,2,'C',2]],kid=['#7b8494','#7b8494','#7b8494','#7b8494','#7b8494'];
- scene('f-moo',{W:8,D:4,Hm:2.1,floor:'#f1f2f4',edge:'#3b4352',dimX:'8 m (26 ft)',dimY:'4 m (13 ft)',
-  items:()=>{const it=[];tabs.forEach(([cx,cy,n,k],ti)=>{it.push({d:cx+cy,svg:table(cx-T/2,cy-T/2,T,T,th,'#e2e5ea')});
-   [[cx,cy-.85],[cx-.85,cy],[cx+.85,cy],[cx,cy+.85]].slice(0,k).forEach(([x,y],i)=>it.push(person(x,y,1.2,kid[(i+ti)%5],true)));});
-   it.push(person(3,3.7,1.75,'#2f3a4a',false));return it;},
-  top:()=>tabs.map(([cx,cy,n])=>txt(...P(cx,cy,th+.05),n,{size:22,w:800,c:'#3b4352'})).join('')+hmark(3,3.7,1.75,'1.75 m (5.7 ft)')+hmark(1.6,2.85,1.2,'1.2 m (3.9 ft)',1)+label(6.4+T/2,2+T/2,th,'3 × 3 ft (0.91 m)',40,46)+label(3,3.7,1.5,'Staf',40,54)});
-}
+/* card view buttons: Umum / 2D / 3D */
+document.querySelectorAll('.views').forEach(v=>v.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ v.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+ v.nextElementSibling.dataset.v=b.dataset.v;}));
+/* top tiles: scroll to the card and glow 5 s */
+document.querySelectorAll('.games a').forEach(a=>a.addEventListener('click',e=>{const c=document.querySelector(a.getAttribute('href'));if(!c)return;e.preventDefault();
+ c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');clearTimeout(c._ft);c._ft=setTimeout(()=>c.classList.remove('flash'),5000);}));
 
-{const TW=1.83,TD=.61,th=.75,y0=1,xs=[.4,2.68,4.96,7.24],nm=['Kaunter','Laptop','Pengecas','Pengecas'];
- scene('f-support',{W:9.4,D:3,Hm:2.1,floor:'#eef0f3',edge:'#2f3a4a',dimX:'9.4 m (31 ft)',dimY:'3 m (10 ft)',
-  items:()=>{const it=[];xs.forEach((x,i)=>{let o=table(x,y0,TW,TD,th,'#e9edf2');
-    if(i===0)o+=box(x+.7,y0+.25,th,.45,.03,.3,'#3b4352');
-    if(i===1)o+=box(x+.6,y0+.2,th,.38,.26,.02,'#3a404c')+box(x+.6,y0+.18,th+.02,.38,.02,.25,'#2b3039');
-    if(i>1)for(let k=0;k<6;k++)o+=box(x+.12+k*.28,y0+.2,th,.2,.14,.1,'#f4f5f7');
-    it.push({d:x+TW/2+y0+TD/2,svg:o});});
-   it.push(person(1.3,.55,1.75,'#2f3a4a',false),person(3.6,.55,1.75,'#2f3a4a',false),person(1.3,2.4,1.75,'#7b8494',false));return it;},
-  top:()=>xs.map((x,i)=>label(x+TW/2,y0+TD,th,nm[i],[-40,-14,10,26][i],[70,64,58,52][i])).join('')+hmark(3.6,.55,1.75,'1.75 m (5.7 ft)')});
-}
-
-const B=[['Arena',60,'#3b4352'],['GTT',36,'#3b4352'],['Moo-nvasion',32,'#3b4352'],['Sokongan',28,'#2f3a4a']];
+const B=[['Arena',60,'#3b4352'],['GTT',36,'#3b4352'],['Moo-nvasion',32,'#3b4352'],['Meja teknikal',28,'#2f3a4a']];
 document.getElementById('bars').innerHTML=B.map(([n,v,c])=>`<div class="bar"><span>${n}</span><i style="width:${v/60*100}%;background:${c}"></i><b>${v} m²</b></div>`).join('');
 
 /* ===== published plan from the editor (Supabase, read-only here) ===== */
